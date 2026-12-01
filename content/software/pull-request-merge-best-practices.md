@@ -1,10 +1,9 @@
 ---
 title: "Pull Request Merge Best Practices for Human and AI Teams"
 seo_title: "Pull Request Merge Best Practices for Human and AI Teams"
-date: 2026-11-26
+date: 2026-12-01
 lastmod: 2026-12-01
 weight: 65
-draft: true
 description: "Learn GitHub pull request merge best practices, including required reviews, branch protection, auto-merge, merge queues, and AI agent oversight."
 tags: ["Pull Requests", "GitHub", "Code Review", "AI Agents", "Software Engineering"]
 categories: ["Software Engineering"]
@@ -136,9 +135,7 @@ agent's pull request gets its second review from a different vendor's
 model.
 
 On this site, Copilot reviews every pull request, GPT reviews the ones
-Claude opens, and I review all of them before anything merges. I'm the
-only maintainer, so for agent pull requests my review is the merge itself
-rather than a recorded GitHub approval. The next section explains why.
+Claude opens, and I review all of them before anything merges.
 
 ### A note for solo maintainers
 
@@ -250,19 +247,23 @@ or what, clicks the button.
 
 - **Squash and merge** turns the whole pull request into one commit on the
   base branch. `main` reads one line per pull request, and reverting a
-  change means reverting one commit. You lose the individual commits.
+  change means reverting one commit. The individual commits drop out of
+  the base branch's history, though they stay visible on the pull request.
 - **Merge commit** keeps every commit from the branch and adds a commit
   that marks the merge. Choose it when the individual commits were written
   to be read on their own.
 - **Rebase and merge** replays each commit onto the base branch with no
-  merge commit, for a linear history that keeps every commit. It only reads
-  well if the author cleaned up the commits before review.
+  merge commit, for a linear history that keeps every commit. The replayed
+  commits get new SHAs, so they no longer match the commits that were
+  reviewed on the branch. It only reads well if the author cleaned up the
+  commits before review.
 
-Squash is the method I prefer, and the right default for most small
-teams. AI agents make the case stronger. An agent's pull request often
-carries dozens of checkpoint commits ("fix test", "try again", "address
-review") that nobody wrote to be read and nobody reviewed one by one. What
-was reviewed is the pull request as a whole, so that is the unit to keep.
+Squash is the method I prefer, and a good default for most small teams:
+a default, not a universal rule. AI agents make the case stronger. An
+agent's pull request often carries dozens of checkpoint commits ("fix
+test", "try again", "address review") that nobody wrote to be read and
+nobody reviewed one by one. What was reviewed is the pull request as a
+whole, so that is the unit to keep.
 Set the squash commit message to default to the pull request title and
 description, so the reviewed summary becomes the permanent record rather
 than a pile of checkpoint messages.
@@ -310,7 +311,7 @@ GitHub merges the pull request when every requirement on the branch is
 met: approvals, status checks, resolved conversations. If a check fails or
 a reviewer requests changes, nothing merges. On GitHub Free, auto-merge
 works only in public repositories. See
-[automatically merging a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request).
+[automatically merging a pull request](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request).
 
 Auto-merge is only as good as the rules behind it. With a person's
 approval required and stale approvals dismissed, the person who approves
@@ -394,8 +395,11 @@ approves, auto-merge is on, `main` moves, and a conflict appears. Copilot
 resolves it and pushes. If stale approvals are dismissed, the pull request
 waits for someone to review the resolution. If they aren't, the
 resolution, which nobody has read, merges on the earlier approval. And if
-Copilot approvals count toward the requirement, an agent can fix the code,
-approve it, and merge it with no person involved at all.
+Copilot approvals count toward the requirement, the risk grows: an
+automated approval that meets the rules could carry the agent's fix to
+`main` without a person reviewing it. Whether that can happen depends on
+which approvals your rules accept, which is the point of checking that
+setting.
 
 A conflict resolution is new code. It decides which side of a conflict
 wins, and an agent fixing a failing workflow may change the test rather
