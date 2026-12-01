@@ -1,5 +1,6 @@
 ---
 title: "Pull Request Merge Best Practices for Human and AI Teams"
+seo_title: "Pull Request Merge Best Practices for Human and AI Teams"
 date: 2026-11-26
 lastmod: 2026-12-01
 weight: 65
@@ -18,8 +19,9 @@ of your pull requests. Make all six of them settings, not habits:
 
 1. **No merge without a person's review.** The deploy branch requires an
    approving review from someone other than the author, and only a
-   person's approval counts. A change to the code after approval needs a
-   new approval.
+   person's approval counts. When an AI agent opens the pull request, a
+   different model reviews it before the person does. A change to the code
+   after approval needs a new approval.
 2. **Pull requests and issues link both ways.** The description names
    each issue the pull request addresses and says which ones it finishes.
    GitHub adds the link back on the issue.
@@ -99,6 +101,44 @@ else:
   unless you turn on the option that applies them to administrators too.
   In a ruleset, everyone on the bypass list can skip it. Keep that list
   short, and keep automation identities off it.
+
+### Who approves when an AI agent opens the pull request
+
+An agent's pull request has no human author to vouch for it, so the review
+has to do more work. Three layers, each with a different job:
+
+1. **An automated first pass on every pull request.** Set Copilot code
+   review (or a similar tool) to review every pull request automatically,
+   whoever opened it. It catches the cheap problems early, before a person
+   spends time on them.
+2. **A second review by a different model when an agent wrote the
+   change.** If Claude opened the pull request, GPT reviews it, and the
+   other way round. The reviewing model starts fresh, without the drafting
+   agent's context, so it doesn't inherit the drafter's reasoning or its
+   blind spots. It checks the facts, the code and the tests, and posts what
+   it finds on the pull request.
+3. **A person reviews everything and makes the decision.** The person
+   reads the change and the reviews, and their approval is the only one
+   that counts toward merging.
+
+| Opened by | First pass | Second review | Approves |
+| --- | --- | --- | --- |
+| A person | Copilot | Optional | Another person |
+| Claude | Copilot | GPT | A person |
+| GPT or Codex | Copilot | Claude | A person |
+| Copilot's agent | Copilot | Claude or GPT | A person (not the requester) |
+
+The model reviews are input, not approvals. They post comments; they
+don't approve. If one of them can satisfy the approval requirement, the
+setting in the previous section is on and should be turned off. A model
+that reviews its own family's work adds little, which is why a Copilot
+agent's pull request gets its second review from a different vendor's
+model.
+
+On this site, Copilot reviews every pull request, GPT reviews the ones
+Claude opens, and I review all of them before anything merges. I'm the
+only maintainer, so for agent pull requests my review is the merge itself
+rather than a recorded GitHub approval. The next section explains why.
 
 ### A note for solo maintainers
 
@@ -218,14 +258,21 @@ or what, clicks the button.
   merge commit, for a linear history that keeps every commit. It only reads
   well if the author cleaned up the commits before review.
 
-For most small teams the default should be squash, and AI agents make the
-case stronger. An agent's pull request often carries dozens of checkpoint
-commits ("fix test", "try again", "address review") that nobody wrote to
-be read and nobody reviewed one by one. What was reviewed is the pull
-request as a whole, so that is the unit to keep. Set the squash commit
-message to default to the pull request title and description, so the
-reviewed summary becomes the permanent record rather than a pile of
-checkpoint messages.
+Squash is the method I prefer, and the right default for most small
+teams. AI agents make the case stronger. An agent's pull request often
+carries dozens of checkpoint commits ("fix test", "try again", "address
+review") that nobody wrote to be read and nobody reviewed one by one. What
+was reviewed is the pull request as a whole, so that is the unit to keep.
+Set the squash commit message to default to the pull request title and
+description, so the reviewed summary becomes the permanent record rather
+than a pile of checkpoint messages.
+
+It isn't the right choice everywhere. On larger changes with more
+developers, keeping each commit can be worth the extra history: each
+commit is a step someone can review, revert or find with `git bisect` on
+its own. Teams working that way use merge commits or rebase and merge, and
+pay for it with discipline, cleaning up commits before review so each one
+is worth keeping.
 
 Squash has one cost: it works best for short-lived branches. If someone
 keeps working on a branch after it was squash-merged, the next pull
