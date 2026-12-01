@@ -1,19 +1,20 @@
 ---
-title: "Merging Pull Requests: Rules, Auto-Merge, Merge Queues, and Agent Merge"
+title: "Pull Request Merge Best Practices for Human and AI Teams"
 date: 2026-11-26
-lastmod: 2026-11-26
+lastmod: 2026-12-01
 weight: 65
 draft: true
-description: "Merge rules for small teams on GitHub: required review, linked issues that close on merge, auto-deleted branches, auto-merge, merge queues, and Agent Merge."
+description: "Learn GitHub pull request merge best practices, including required reviews, branch protection, auto-merge, merge queues, and AI agent oversight."
 tags: ["Pull Requests", "GitHub", "Code Review", "AI Agents", "Software Engineering"]
 categories: ["Software Engineering"]
-summary: "The rules a team should enforce at merge time on GitHub, the settings that enforce them, and how auto-merge, merge queues, and Copilot's Agent Merge change who does the work and who makes the decision."
+summary: "Pull request merge best practices for teams where people and AI agents both open pull requests: who approves, how pull requests and issues link, which merge method to use, and how auto-merge, merge queues and Agent Merge fit the review gate."
 ---
 
 ## For leads
 
-The merge is the moment a change becomes part of the product. Make these
-five rules settings, not habits:
+The merge is the moment a change becomes part of the product. These are the
+pull request merge best practices that matter most once AI agents open some
+of your pull requests. Make all six of them settings, not habits:
 
 1. **No merge without a person's review.** The deploy branch requires an
    approving review from someone other than the author, and only a
@@ -26,7 +27,9 @@ five rules settings, not habits:
    the issues it finished. Nobody tidies up by hand.
 4. **Merged branches are deleted automatically.** The branch list shows
    work in progress, not history.
-5. **Automation waits and fixes; a person decides.** Auto-merge, merge
+5. **One merge method, chosen on purpose.** The repository allows the
+   method the team picked, usually squash, and nothing else.
+6. **Automation waits and fixes; a person decides.** Auto-merge, merge
    queues and agents can do the waiting, rebasing and repairing. The
    approval is the decision, and a person gives it.
 
@@ -198,7 +201,44 @@ Locally, `git fetch --prune` removes the stale remote-tracking branches, and
 `gh pr merge --delete-branch` does the same cleanup when you merge from the
 command line.
 
-## Rule 5: Automation waits and fixes; a person decides
+## Rule 5: One merge method, chosen on purpose
+
+GitHub offers three ways to merge a pull request, and a repository can
+allow any of them. Pick one, turn the others off under Settings → General →
+Pull Requests, and the history on `main` stays consistent no matter who,
+or what, clicks the button.
+
+- **Squash and merge** turns the whole pull request into one commit on the
+  base branch. `main` reads one line per pull request, and reverting a
+  change means reverting one commit. You lose the individual commits.
+- **Merge commit** keeps every commit from the branch and adds a commit
+  that marks the merge. Choose it when the individual commits were written
+  to be read on their own.
+- **Rebase and merge** replays each commit onto the base branch with no
+  merge commit, for a linear history that keeps every commit. It only reads
+  well if the author cleaned up the commits before review.
+
+For most small teams the default should be squash, and AI agents make the
+case stronger. An agent's pull request often carries dozens of checkpoint
+commits ("fix test", "try again", "address review") that nobody wrote to
+be read and nobody reviewed one by one. What was reviewed is the pull
+request as a whole, so that is the unit to keep. Set the squash commit
+message to default to the pull request title and description, so the
+reviewed summary becomes the permanent record rather than a pile of
+checkpoint messages.
+
+Squash has one cost: it works best for short-lived branches. If someone
+keeps working on a branch after it was squash-merged, the next pull
+request carries commits `main` already has in squashed form, and the same
+conflicts come back. Delete the branch on merge (Rule 4) and start the next
+change from a fresh branch. GitHub's
+[pull request merges](https://docs.github.com/en/pull-requests/reference/pull-request-merges)
+reference covers each method in detail.
+
+If you use a merge queue, the queue has its own merge method setting. Make
+it match.
+
+## Rule 6: Automation waits and fixes; a person decides
 
 GitHub offers three levels of merge automation. Each one is safe exactly
 to the extent that Rule 1 holds: a person's approval is required, and it
@@ -350,6 +390,9 @@ lets admins bypass by default.
 approved" into "a model approved." Check it at the repository and
 organization level.
 
+**Mixed merge methods.** Half of `main` is squash commits and half is
+merge commits, depending on who clicked. Allow one method.
+
 **Merge queue without `merge_group`.** Pull requests sit in the queue until
 the status check timeout, then fail.
 
@@ -366,6 +409,8 @@ the status check timeout, then fail.
       way the team expects.
 - [ ] Pull request template prompts for `Closes #` / `Refs #` lines.
 - [ ] **Automatically delete head branches** is on.
+- [ ] One merge method is allowed (usually squash), with the squash commit
+      message defaulting to the pull request title and description.
 - [ ] **Allow auto-merge** is on, and the team agrees what an approval
       means when auto-merge is enabled.
 - [ ] If using a merge queue: required-check workflows run on
