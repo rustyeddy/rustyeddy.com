@@ -441,6 +441,7 @@ time {
 .nl-inline-form { display: flex; flex-wrap: wrap; gap: 12px; }
 .nl-inline-form .nl-input { flex: 1 1 220px; width: auto; margin-bottom: 0; }
 .nl-input-dark { background: #22252c; border-color: #3a3e47; color: #fff; }
+.nl-input-dark:focus { outline-color: #fff; }
 .nl-btn-light { width: auto; flex: 0 0 auto; padding: 0 24px; background: #fff; color: #16181d; }
 .nl-btn-light:hover { background: #e5e7eb; }
 
