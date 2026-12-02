@@ -33,7 +33,7 @@ Browser extensions that block trackers will usually stop both.
 
 If you sign up for the email list, your email address is stored by
 [Buttondown](https://buttondown.com/), the service that sends it. I use it
-only to send you new articles and course updates, and every email has an
+only to send you new articles, and every email has an
 unsubscribe link. Buttondown records whether each email is opened and which
 links are clicked, which tells me what readers find useful. Many email apps
 block that tracking; blocking images or turning on your app's privacy

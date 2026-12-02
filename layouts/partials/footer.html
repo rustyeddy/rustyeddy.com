@@ -12,6 +12,7 @@
       <a href="https://github.com/rustyeddy">GitHub</a> .
       <a href="https://www.linkedin.com/in/rustyeddy/">LinkedIn</a> .
       {{ with site.Home.OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">RSS</a> .{{ end }}
+      {{ if site.Params.buttondown }}<a href="/newsletter/">Newsletter</a> .{{ end }}
       <a href="/privacy/">Privacy</a>
     </div>
   </section>

@@ -187,6 +187,34 @@ nav.navbar {
   color: var(--re-text) !important;
 }
 
+/* Subscribe: an action, so an outlined button rather than a section link */
+.navbar-nav .nav-link.nav-subscribe {
+  color: var(--re-accent) !important;
+  border: 1px solid var(--re-accent);
+  border-radius: 6px;
+  margin-left: 0.5rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  align-self: center;
+}
+.navbar-nav .nav-link.nav-subscribe:hover,
+.navbar-nav .nav-link.nav-subscribe.active {
+  color: #fff !important;
+  background: var(--re-accent);
+  text-decoration: none;
+}
+@media (max-width: 991.98px) {
+  .navbar-nav .nav-link.nav-subscribe { align-self: flex-start; margin: 0.5rem 0 0.5rem 0.85rem; }
+}
+
+/* One-line newsletter pointer at the end of notes/ and iot/ articles */
+.newsletter-link {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--re-border);
+  font-weight: 500;
+}
+
 
 /* ============================================================
    7. PAGE HEADER / ARTICLE META

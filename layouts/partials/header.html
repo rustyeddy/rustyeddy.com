@@ -27,6 +27,10 @@
             {{ $active := eq $current .section }}
             <a class="nav-item nav-link{{ if $active }} active{{ end }}" href="{{ .url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .label }}</a>
           {{ end }}
+          {{ if site.Params.buttondown }}
+            {{ $onNewsletter := eq $.RelPermalink "/newsletter/" }}
+            <a class="nav-item nav-link nav-subscribe{{ if $onNewsletter }} active{{ end }}" href="/newsletter/"{{ if $onNewsletter }} aria-current="page"{{ end }}>Subscribe</a>
+          {{ end }}
         </div>
       </div>
     </div>
