@@ -1,0 +1,7 @@
+{{- /*
+  One-line pointer to /newsletter/ at the end of notes/ and iot/ articles.
+  Lighter than email-signup-card.html, which /software/ articles use.
+*/ -}}
+{{ if site.Params.buttondown }}
+<p class="newsletter-link"><a href="/newsletter/">Get the next article by email &rarr;</a></p>
+{{ end }}
