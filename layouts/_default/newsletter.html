@@ -1,0 +1,96 @@
+{{- /*
+  Newsletter landing page (/newsletter/). Styles: "Newsletter page"
+  section of static/css/custom.css. The signup forms post to Buttondown
+  the same way email-signup-card.html does.
+*/ -}}
+{{ define "main" }}
+{{ $bd := site.Params.buttondown }}
+<div class="nl">
+
+  <section class="nl-hero nl-wrap">
+    <div class="nl-hero-text">
+      <p class="nl-kicker">The newsletter</p>
+      <h1 class="nl-title">Delivering software that works, now that AI writes the code.</h1>
+      <p class="nl-lede">Practical notes for engineering managers, tech leads and technical founders on process, review, verification and release discipline, from someone who has shipped routers, avionics test systems and trading engines.</p>
+    </div>
+    {{ with $bd }}
+    <div class="nl-card">
+      <h2 class="nl-card-title">Get the next article by email.</h2>
+      <p class="nl-card-sub">No hype, no spam, unsubscribe any time.</p>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}" method="post" class="embeddable-buttondown-form">
+        <label for="nl-email" class="nl-label">Email address</label>
+        <input type="email" name="email" id="nl-email" class="nl-input" placeholder="you@company.com" autocomplete="email" required />
+        <input type="hidden" value="1" name="embed" />
+        <button type="submit" class="nl-btn">Subscribe</button>
+      </form>
+      <p class="nl-fine">Sent with Buttondown. Read the <a href="/privacy/">privacy policy</a>.</p>
+    </div>
+    {{ end }}
+  </section>
+
+  <section class="nl-band">
+    <div class="nl-wrap">
+      <h2 class="nl-h2">What lands in your inbox</h2>
+      <div class="nl-cols">
+        <div class="nl-col">
+          <p class="nl-num">01</p>
+          <h3 class="nl-h3">New articles</h3>
+          <p>How to run the full lifecycle (planning, review, testing, release, support) when AI is on the team and writing a large share of the code.</p>
+        </div>
+        <div class="nl-col">
+          <p class="nl-num">02</p>
+          <h3 class="nl-h3">Notes from real projects</h3>
+          <p>Architecture decisions and lessons from systems I'm building now, like <a href="/projects/trader/">Trader</a>, a forex backtesting engine in Go, and <a href="/projects/otto/">OttO</a>, an IoT edge gateway.</p>
+        </div>
+        <div class="nl-col">
+          <p class="nl-num">03</p>
+          <h3 class="nl-h3">First look at the course</h3>
+          <p>A free course on delivering software from idea to production and beyond. Subscribers hear about each module as it's released.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-wrap nl-split">
+    <div class="nl-half">
+      <h2 class="nl-h2">Who's writing</h2>
+      <p>I'm Rusty Eddy, a systems engineer. I started in aerospace at Rockwell International, built multicast routing protocols (PIM) at USC/ISI, and spent five years at Cisco on the Core Routing System.</p>
+      <p>Now I'm working out how teams keep that level of rigor when an AI writes much of the code. This newsletter is where I share what holds up in practice.</p>
+      <a href="/about/" class="nl-more">More about me &rarr;</a>
+    </div>
+    <div class="nl-half">
+      <h2 class="nl-h2">Questions</h2>
+      <div class="nl-faq">
+        <h3 class="nl-h3">How often will I hear from you?</h3>
+        <p>When there's a new article or course module, not on a fixed schedule.</p>
+      </div>
+      <div class="nl-faq">
+        <h3 class="nl-h3">Does it cost anything?</h3>
+        <p>No. The newsletter is free.</p>
+      </div>
+      <div class="nl-faq">
+        <h3 class="nl-h3">How do I unsubscribe?</h3>
+        <p>Every email has an unsubscribe link at the bottom.</p>
+      </div>
+    </div>
+  </section>
+
+  {{ with $bd }}
+  <section class="nl-dark">
+    <div class="nl-wrap nl-dark-inner">
+      <div class="nl-half">
+        <h2 class="nl-dark-title">AI makes code cheap.</h2>
+        <p class="nl-dark-sub">Learn how to deliver it anyway.</p>
+      </div>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}" method="post" class="embeddable-buttondown-form nl-inline-form nl-half">
+        <label for="nl-email-2" class="sr-only">Email address</label>
+        <input type="email" name="email" id="nl-email-2" class="nl-input nl-input-dark" placeholder="you@company.com" autocomplete="email" required />
+        <input type="hidden" value="1" name="embed" />
+        <button type="submit" class="nl-btn nl-btn-light">Subscribe</button>
+      </form>
+    </div>
+  </section>
+  {{ end }}
+
+</div>
+{{ end }}

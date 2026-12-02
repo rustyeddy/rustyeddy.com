@@ -392,3 +392,61 @@ time {
     max-width: 100%;
   }
 }
+
+
+/* ============================================================
+   15. NEWSLETTER PAGE (/newsletter/, layouts/_default/newsletter.html)
+   Scoped under .nl so nothing leaks into the rest of the site.
+   ============================================================ */
+.nl { font-size: 17px; }
+.nl p { margin-bottom: 0; }
+.nl-wrap { max-width: 1120px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+
+.nl-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 80px; padding-bottom: 80px; }
+.nl-hero-text { flex: 999 1 520px; min-width: 0; }
+.nl-kicker { font-family: var(--re-font-mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--re-accent); margin-bottom: 20px !important; }
+.nl .nl-title { margin: 0 0 24px; font-size: 3.1rem; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; max-width: 640px; }
+.nl-lede { font-size: 19px; color: #3a3e47; max-width: 580px; }
+
+.nl-card { flex: 1 1 380px; min-width: 0; background: #fff; border: 1px solid var(--re-border); border-radius: 12px; padding: 32px; box-shadow: 0 1px 2px rgba(22,24,29,.04), 0 8px 24px rgba(22,24,29,.06); }
+.nl .nl-card-title { margin: 0 0 8px; font-size: 1.35rem; }
+.nl-card-sub, .nl-fine { font-size: 15px; color: var(--re-text-muted); }
+.nl-card-sub { margin-bottom: 24px !important; }
+.nl-fine { font-size: 13px; margin-top: 16px !important; }
+.nl-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.nl-input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; font: inherit; font-size: 16px; border: 1px solid #c9cac4; border-radius: 8px; background: #fff; color: var(--re-text); margin-bottom: 12px; }
+.nl-input:focus { outline: 2px solid var(--re-accent); outline-offset: 1px; }
+.nl-btn { width: 100%; height: 48px; border: 0; border-radius: 8px; background: var(--re-accent); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.nl-btn:hover { background: #124a82; }
+
+.nl-band { background: #fff; border-top: 1px solid var(--re-border); border-bottom: 1px solid var(--re-border); padding: 80px 0; }
+.nl .nl-h2 { margin: 0 0 32px; font-size: 1.75rem; }
+.nl .nl-h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.nl-cols { display: flex; flex-wrap: wrap; gap: 24px; }
+.nl-col { flex: 1 1 280px; min-width: 0; padding-top: 20px; border-top: 2px solid var(--re-text); }
+.nl-col p, .nl-faq p, .nl-half > p { color: #3a3e47; font-size: 16px; }
+.nl-num { font-family: var(--re-font-mono); font-size: 13px; color: var(--re-accent) !important; margin-bottom: 8px !important; }
+
+.nl-split { display: flex; flex-wrap: wrap; gap: 56px; padding-top: 80px; padding-bottom: 80px; }
+.nl-half { flex: 1 1 420px; min-width: 0; }
+.nl-half > p { margin-bottom: 16px; }
+.nl-more { display: inline-block; margin-top: 4px; font-weight: 500; }
+.nl-faq { border-top: 1px solid var(--re-border); padding: 16px 0; }
+.nl-faq:last-child { border-bottom: 1px solid var(--re-border); }
+
+.nl-dark { background: #16181d; color: #fff; padding: 72px 0; margin-bottom: 32px; }
+.nl-dark-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
+.nl .nl-dark-title { margin: 0 0 8px; font-size: 1.75rem; color: #fff; }
+.nl-dark-sub { font-size: 18px; color: #c9cbd1 !important; }
+.nl-inline-form { display: flex; flex-wrap: wrap; gap: 12px; }
+.nl-inline-form .nl-input { flex: 1 1 220px; width: auto; margin-bottom: 0; }
+.nl-input-dark { background: #22252c; border-color: #3a3e47; color: #fff; }
+.nl-btn-light { width: auto; flex: 0 0 auto; padding: 0 24px; background: #fff; color: #16181d; }
+.nl-btn-light:hover { background: #e5e7eb; }
+
+@media (max-width: 768px) {
+  .nl-wrap { padding-left: 20px; padding-right: 20px; }
+  .nl-hero, .nl-split { padding-top: 48px; padding-bottom: 48px; gap: 40px; }
+  .nl .nl-title { font-size: 2.1rem; }
+  .nl-band { padding: 56px 0; }
+}
