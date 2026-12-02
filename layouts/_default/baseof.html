@@ -4,7 +4,9 @@
   <body>
     {{- partial "header.html" . -}}
 
+    {{- if not .Params.hide_page_header -}}
     {{- partial "blog-header.html" . -}}
+    {{- end -}}
 
     <div id="main-body">
       {{- block "main" . -}}
