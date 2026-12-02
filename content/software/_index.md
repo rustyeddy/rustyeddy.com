@@ -93,6 +93,9 @@ what changes when agents do some of the work, and what doesn't.
 - [Peer Review When AI Agents Write Some of the Code](/software/peer-review/)
   defines what authors should provide and what reviewers should inspect before
   a change merges.
+- [Pull Request Merge Best Practices for Human and AI Teams](/software/pull-request-merge-best-practices/)
+  sets who approves, how pull requests and issues link, which merge method to
+  use, and how auto-merge, merge queues, and agents fit the review gate.
 - [Software Release Process](/software/release-process/) connects automated
   checks, independent review, versioned artifacts, smoke tests, and rollback.
   Start here if finished code keeps getting stuck before production.

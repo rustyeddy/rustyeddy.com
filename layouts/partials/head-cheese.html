@@ -14,6 +14,8 @@
   {{ with $description }}<meta name="description" content="{{ . }}" />{{ end }}
   {{ if or .Params.noindex (in (slice "taxonomy" "term") .Kind) }}<meta name="robots" content="noindex, follow" />{{ end }}
   {{ $title := cond .IsHome (printf "%s | %s" site.Title site.Params.description) (printf "%s | %s" .Title site.Title) }}
+  {{- /* Optional per-page override of the full <title>, e.g. to drop the site-name suffix. */ -}}
+  {{ with .Params.seo_title }}{{ $title = . }}{{ end }}
   {{ $imageURL := partial "social-image-url.html" . }}
   {{ $pageType := cond .IsPage "article" "website" }}
   <meta property="og:title" content="{{ $title }}" />
