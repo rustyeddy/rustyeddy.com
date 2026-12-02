@@ -19,6 +19,9 @@
 	    <article class="article">
 		{{ .Content }}
 	    </article>
+	    {{- if not .Params.hide_email_signup }}
+	    <div class="my-5">{{ partial "email-signup-card.html" . }}</div>
+	    {{- end }}
 	    {{- partial "cluster-navigation.html" . -}}
 	{{- partial "related-content.html" . -}}
 	</div>
