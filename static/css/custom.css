@@ -479,3 +479,11 @@ time {
   .nl .nl-title { font-size: 2.1rem; }
   .nl-band { padding: 56px 0; }
 }
+
+/* Signup redirect pages (/newsletter/check-your-inbox/, /newsletter/welcome/) */
+.nl-step { max-width: 760px; padding-top: 72px; padding-bottom: 80px; }
+.nl-step-body { font-size: 18px; color: #3a3e47; }
+.nl-step-body p { margin-bottom: 1rem; }
+.nl-step-body h2 { margin: 2.25rem 0 0.75rem; font-size: 1.4rem; color: var(--re-text); }
+.nl-step-body ul, .nl-step-body ol { padding-left: 1.25rem; margin-bottom: 1rem; }
+.nl-step-body li { margin-bottom: 0.5rem; }

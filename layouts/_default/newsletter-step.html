@@ -1,0 +1,17 @@
+{{- /*
+  Pages Buttondown redirects to during signup:
+  /newsletter/check-your-inbox/ (after subscribing) and
+  /newsletter/welcome/ (after confirming). Both are noindex.
+  Styles: "Newsletter page" section of static/css/custom.css.
+*/ -}}
+{{ define "main" }}
+<div class="nl">
+  <section class="nl-wrap nl-step">
+    {{ with .Params.kicker }}<p class="nl-kicker">{{ . }}</p>{{ end }}
+    <h1 class="nl-title">{{ .Title }}</h1>
+    <div class="nl-step-body">
+      {{ .Content }}
+    </div>
+  </section>
+</div>
+{{ end }}
