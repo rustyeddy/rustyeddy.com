@@ -6,6 +6,10 @@ layout: newsletter-step
 kicker: "Subscription confirmed"
 hide_page_header: true
 noindex: true
+# Rendered at its URL (Buttondown redirects here) but kept out of
+# RSS feeds and page lists.
+build:
+  list: never
 ---
 
 Thanks for subscribing. You're in the right place if you're responsible for

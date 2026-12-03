@@ -6,6 +6,10 @@ layout: newsletter-step
 kicker: "Almost there"
 hide_page_header: true
 noindex: true
+# Rendered at its URL (Buttondown redirects here) but kept out of
+# RSS feeds and page lists.
+build:
+  list: never
 ---
 
 I just sent you an email with a link to confirm your address. Click it and
