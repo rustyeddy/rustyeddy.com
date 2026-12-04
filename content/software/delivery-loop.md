@@ -5,7 +5,7 @@ date: 2026-12-04
 weight: 5
 course_lesson: 1
 image: "/img/the-two-loops.jpeg"
-image_alt: "Watercolor illustration of software delivery as an infinity loop drawn as a race track. The left loop, labeled build, many trips per release, holds the developer task loop: define the task, implement, build and test, review. The right loop, labeled run and learn, one trip per release, runs through deliver, production, feedback, planning and design. A signpost at the crossing marks the release decision, made by a person."
+image_alt: "Watercolor illustration of software delivery as an infinity loop drawn as a race track. The left loop, labeled build, many trips per release, holds the developer task loop: define the task, implement, build and test, integrate, and review, with defining the task and review marked as decisions a person makes. The right loop, labeled run and learn, one trip per release, runs through deliver, production, feedback, planning and design. A signpost at the crossing marks the release decision, made by a person."
 tags: ["Software Delivery", "AI Agents", "Software Engineering", "Engineering Management", "Course"]
 categories: ["Software Engineering"]
 summary: "Software delivery runs as two loops: the project's delivery loop, and the developer task loop that runs inside it many times per release. AI agents do most of their work in the inner loop. People decide what goes in and whether what comes out is accepted."
@@ -39,19 +39,23 @@ That makes the points where a person decides matter more, not less:
 The rest of this course is a lesson per activity in the delivery loop. This
 lesson is the map.
 
-## The loop most diagrams leave out
+## The infinity loop, with its left side opened up
 
 Most teams have seen the DevOps "infinity loop": plan, code, build, test,
 release, deploy, operate, monitor, and around again. It is a fair picture of
-the project's loop, and nothing in this course contradicts it.
+a project, and nothing in this course contradicts it.
 
-What it leaves out is the loop inside "code." Every change a developer makes
-goes around a smaller loop of its own, many times per release, and that inner
-loop is where AI agents now do most of their work. A diagram that shows only
-the outer loop can't show where an agent's work starts, where a person checks
+What it leaves out is the loop inside "code." Every change goes around a
+smaller loop of its own, many times per release, and that inner loop is
+where AI agents now do most of their work. A diagram that shows only the
+outer loop can't show where an agent's work starts, where a person checks
 it, or who decides it's good enough to keep.
 
-![Two nested loops. The delivery loop runs through planning, design, setup, developing, delivering, production and feedback, with feedback leading back to planning. Developing expands into the developer task loop, which runs once per task: define the task, implement, build and test, review and accept, integrate, with review able to send the change back for revision. Defining the task and accepting the result are marked as decisions a person makes; implementing and testing can be done by a person or an agent.](/diagrams/delivery-and-task-loops.svg)
+The illustration at the top of this page is the infinity loop with that
+left side opened up. The right side, run and learn, goes around once per
+release. The left side, build, goes around once per task, many times per
+release. The blue stops are decisions a person makes. The signpost where
+the two sides cross is the release decision.
 
 ## The delivery loop
 
@@ -128,9 +132,10 @@ was small, and every automated check passed. It was reviewed and merged.
 The new title claimed the code ran "the same for backtests and live
 trading." It didn't. The project it described has no live trading at all.
 The checks couldn't catch that, because nothing in a build or a link check
-knows what the project actually does. A rewrite of the article the next day,
-checked line by line against the project's code, caught the false claim and
-fixed it.
+knows what the project actually does. It was caught the next day, and not by
+a check: a separate rewrite of the same article, written against the
+project's code, had to be merged on top of the new title. Reconciling the
+two exposed the false claim, and the title was corrected.
 
 Two lessons came out of it, and both are about the decisions, not the agent:
 
@@ -138,8 +143,8 @@ Two lessons came out of it, and both are about the decisions, not the agent:
   automate. Whether a claim is true about your product is a judgment the
   reviewer has to make.
 - **Review needs someone who knows the system.** A quick read of a small
-  change can pass anything that looks reasonable. The review that caught it
-  compared the claim against the code.
+  change can pass anything that looks reasonable. What caught it was a
+  comparison of the claim against the code.
 
 ## Following one request through both loops
 
