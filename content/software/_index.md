@@ -19,6 +19,11 @@ who need a software delivery process their small team can actually use.
 Start with the decision that is holding up your work, or follow the reading
 path from user goals through release.
 
+**New: a free course.** It walks the whole delivery loop, one lesson per
+step, with a download for each. Start with
+[Lesson 1: The Software Delivery Loop](/software/delivery-loop/). New lessons
+arrive by [email](/newsletter/).
+
 ## Why this matters
 
 A feature can be implemented and still be hard to ship: the acceptance

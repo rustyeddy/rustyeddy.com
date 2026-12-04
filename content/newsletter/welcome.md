@@ -27,15 +27,19 @@ software aren't.
 
 - **New articles** on running the full lifecycle (planning, review,
   testing, release, support) with AI as part of the team.
-- **The delivery series:** a free, step-by-step guide to taking software
-  from idea to production and beyond. You'll get each part as it's
-  published.
+- **A free course** on taking software from idea to production and back,
+  one lesson per step. You'll get each lesson as it's published.
+  [Lesson 1: The Software Delivery Loop](/software/delivery-loop/) is out
+  now.
 - **Notes from real projects**, like [Trader](/projects/trader/) and
   [OttO](/projects/otto/): what I decided, why, and what I'd change.
 
 I send email when there's something new to read, not on a fixed schedule.
 
 ## Three places to start
+
+If you'd rather start with the course, begin with
+[lesson 1](/software/delivery-loop/). Otherwise:
 
 1. [Proof of Concept vs. Production: When AI Makes the Demo Free](/software/proof-of-concept-vs-production/):
    why the demo got cheap and production didn't.

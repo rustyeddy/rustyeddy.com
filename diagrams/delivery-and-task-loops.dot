@@ -1,0 +1,46 @@
+// Original diagram for rustyeddy.com, course lesson 1 (issue #245).
+// Left: the project delivery loop. Right: the developer task loop that
+// runs inside "Developing". Blue nodes are decisions a person makes.
+digraph loops {
+  rankdir=TB;
+  size="7,6";
+  bgcolor="transparent";
+  pad=0.15;
+  nodesep=0.3;
+  ranksep=0.35;
+  compound=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15,
+        color="#555555", fillcolor="#f4f4f4", margin="0.16,0.08"];
+  edge [fontname="Helvetica", fontsize=12, color="#555555"];
+
+  subgraph cluster_delivery {
+    label="Delivery loop (the project)";
+    fontname="Helvetica-Bold"; fontsize=15; fontcolor="#333333";
+    style="rounded"; color="#bbbbbb";
+    planning   [label="Planning"];
+    design     [label="Design"];
+    setup      [label="Setup"];
+    developing [label="Developing", style="rounded,filled,bold", fillcolor="#ffffff"];
+    delivering [label="Delivering"];
+    production [label="Production"];
+    feedback   [label="Feedback"];
+    planning -> design -> setup -> developing -> delivering -> production -> feedback;
+    feedback -> planning [label="  next iteration", constraint=false];
+  }
+
+  subgraph cluster_task {
+    label="Task loop (every task)";
+    fontname="Helvetica-Bold"; fontsize=15; fontcolor="#333333";
+    style="rounded,dashed"; color="#888888";
+    define    [label="Define the task\n(person decides)", fillcolor="#e3eefb", color="#2b6cb0"];
+    implement [label="Implement\n(person or agent)"];
+    test      [label="Build and test\n(person or agent)"];
+    review    [label="Review and accept\n(person decides)", fillcolor="#e3eefb", color="#2b6cb0"];
+    integrate [label="Integrate"];
+    define -> implement -> test -> review -> integrate;
+    review -> implement [label="revise", constraint=false];
+  }
+
+  developing -> define [style=dashed, lhead=cluster_task, label="  each task"];
+  integrate -> developing [style=dashed, ltail=cluster_task, constraint=false];
+}
