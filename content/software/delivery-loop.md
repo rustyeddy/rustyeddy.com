@@ -4,6 +4,8 @@ description: "Lesson 1 of a free course: the delivery loop and the developer tas
 date: 2026-12-04
 weight: 5
 course_lesson: 1
+image: "/img/the-two-loops.jpeg"
+image_alt: "Watercolor illustration of software delivery as an infinity loop drawn as a race track. The left loop, labeled build, many trips per release, holds the developer task loop: define the task, implement, build and test, review. The right loop, labeled run and learn, one trip per release, runs through deliver, production, feedback, planning and design. A signpost at the crossing marks the release decision, made by a person."
 tags: ["Software Delivery", "AI Agents", "Software Engineering", "Engineering Management", "Course"]
 categories: ["Software Engineering"]
 summary: "Software delivery runs as two loops: the project's delivery loop, and the developer task loop that runs inside it many times per release. AI agents do most of their work in the inner loop. People decide what goes in and whether what comes out is accepted."
