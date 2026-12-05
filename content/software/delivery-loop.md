@@ -43,7 +43,8 @@ lesson is the map.
 
 Most teams have seen the DevOps "infinity loop": plan, code, build, test,
 release, deploy, operate, monitor, and around again. It is a fair picture of
-a project, and nothing in this course contradicts it.
+a project, and nothing in this course contradicts it. It just skips the part
+where most of the work now happens.
 
 What it leaves out is the loop inside "code." Every change goes around a
 smaller loop of its own, many times per release, and that inner loop is
@@ -90,6 +91,7 @@ until a customer can use it. See the
 
 **Production: how do we keep it working?** Monitoring, incidents, patches.
 This is the part demos skip, and where the software spends most of its life.
+Nobody demos the pager.
 Lesson 7.
 
 **Feedback: what did we learn?** Bugs, requests, usage data, retrospectives.
@@ -118,7 +120,7 @@ Inside developing, every task goes around this loop:
 Agents are good at steps 2, 3 and 5, and they run them quickly. The two
 decisions in steps 1 and 4 are where a team keeps control of what it ships.
 Hand those to the same agent that does the work, and nobody is checking
-anything: the author is certifying its own change.
+anything. The author is grading its own homework, and it's a generous grader.
 [Peer Review When AI Agents Write Some of the Code](/software/peer-review/)
 covers what that review should look like.
 
@@ -130,7 +132,7 @@ one article: a new title and description. The task was clear, the change
 was small, and every automated check passed. It was reviewed and merged.
 
 The new title claimed the code ran "the same for backtests and live
-trading." It didn't. The project it described has no live trading at all.
+trading." The change was confident, well formatted, and wrong. The project it described has no live trading at all.
 The checks couldn't catch that, because nothing in a build or a link check
 knows what the project actually does. It was caught the next day, and not by
 a check: a separate rewrite of the same article, written against the
@@ -157,8 +159,8 @@ move.
   independent review in October 2026 found the architecture "more complex
   than its current operational maturity warrants": about 79 Go packages and
   74 decision records for a system that still only ran backtests. AI agents
-  had written much of that code, quickly and well. Building had simply
-  outrun the plan. The same review found the backtests left out the bid/ask
+  had written much of that code, quickly and well. The agents had been
+  productive. That turned out to be the problem. The same review found the backtests left out the bid/ask
   spread, so strategies looked better than they would in real trading, with
   every test passing.
 - **Planning.** The plan that followed was a restart from a small,
@@ -166,11 +168,16 @@ move.
   every result depends on it. The not-in-this-release list is written down:
   real-money execution is not scheduled, and more data providers and
   timeframes wait until a concrete use case needs them.
-- **Design.** Decisions are recorded as ADRs so the next person, or agent,
-  knows why. One example: a generic config loader quietly started accepting
-  the broker API token from a config file, against the rule that secrets
-  live only in the environment. ADR-078 now collects every security rule in
-  one place so a later change can't contradict one by accident.
+- **Design.** The biggest decision drew a line through the project.
+  Research, strategies, indicators and the custom AI agents moved to a
+  separate project, Investor. Trader stayed the engine, and the only thing
+  allowed to approve an order (ADR-093). An agent can ask for a trade. It
+  can't size one, approve one, or place one. Lesson 3 covers why. Smaller
+  decisions get recorded as ADRs too. One came from a generic config loader
+  that quietly started accepting the broker API token from a file, against
+  the rule that secrets live only in the environment. ADR-078 now keeps
+  every security rule in one place, so the next change can't contradict one
+  by accident.
 - **Setup.** The old code moved to `_archive/` as a donor, to be ported one
   layer at a time instead of carried over wholesale.
 - **Developing.** Agents still implement much of the work. Each change is
@@ -185,9 +192,8 @@ move.
 
 The agents did a lot of this work, and did it fast. The decisions that kept
 it honest were all made by a person: asking for an independent
-review,
-cutting scope instead of adding to it, writing the deferrals down, and
-treating a passing test suite as evidence rather than a verdict.
+review, cutting scope instead of adding to it, writing the deferrals down,
+and treating a passing test suite as evidence rather than a verdict.
 
 ## Why this matters
 
@@ -219,7 +225,7 @@ production says so. Teams that measure only merges measure the cheap part.
 ### Measuring the inner loop's speed
 
 "The agent closes ten tasks a day" says nothing about whether customers got
-anything. Watch how long an idea takes to reach production, and what
+anything. No customer has ever asked how many tasks your agent closed. Watch how long an idea takes to reach production, and what
 production teaches you.
 
 ## How to use this course
@@ -231,8 +237,8 @@ that puts it all together as one checklist. You can use it two ways:
   each piece as you go.
 - **Assessing a project you already run:** read the lesson for the activity
   that hurts most, and fill in the gaps there first. Most teams under
-  pressure have a strong developing step and weak delivering, production and
-  feedback steps.
+pressure have a strong developing step and weak delivering, production and
+feedback steps. That's not a coincidence: developing is the fun part.
 
 Either way, tailor it. A two-person team with low-risk software needs far
 less ceremony than a team whose software moves money or flies on aircraft.
