@@ -171,10 +171,10 @@ move.
   the broker API token from a config file, against the rule that secrets
   live only in the environment. ADR-078 now collects every security rule in
   one place so a later change can't contradict one by accident.
-- **Setup.** The old code moved to `_archive/` as a donor, ported one layer
-  at a time, each port reviewed like new work.
-- **Developing.** Agents implement most tasks. Each one is defined before it
-  starts and accepted, or sent back, by a person.
+- **Setup.** The old code moved to `_archive/` as a donor, to be ported one
+  layer at a time instead of carried over wholesale.
+- **Developing.** Agents still implement much of the work. Each change is
+  defined before it starts and accepted, or sent back, by a person.
 - **Delivering.** `make build` stamps every binary with the version `git
   describe` reports, and a user's guide documents each command.
 - **Production.** For a research tool, production is real data: downloading
@@ -184,7 +184,8 @@ move.
   planning for the next milestone.
 
 The agents did a lot of this work, and did it fast. The decisions that kept
-it honest were all made by a person: commissioning an outside review,
+it honest were all made by a person: asking for an independent
+review,
 cutting scope instead of adding to it, writing the deferrals down, and
 treating a passing test suite as evidence rather than a verdict.
 
