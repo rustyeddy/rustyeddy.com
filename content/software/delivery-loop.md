@@ -146,38 +146,47 @@ Two lessons came out of it, and both are about the decisions, not the agent:
   change can pass anything that looks reasonable. What caught it was a
   comparison of the claim against the code.
 
-## Following one request through both loops
+## Following Trader through both loops
 
-Here is a small, invented example of the whole thing working.
+Trader, my Go framework for FX strategy research, is the running example in
+this course. Here is one real trip around its delivery loop. Facts are as of
+`trader@0090b0b` (December 2026); Trader is mid-rebuild, so details will
+move.
 
-A customer of a scheduling app writes in: "I'd like to see my week's jobs in
-my phone's calendar."
+- **Feedback.** The trip starts here, because Trader already had a past. An
+  independent review in October 2026 found the architecture "more complex
+  than its current operational maturity warrants": about 79 Go packages and
+  74 decision records for a system that still only ran backtests. AI agents
+  had written much of that code, quickly and well. Building had simply
+  outrun the plan. The same review found the backtests left out the bid/ask
+  spread, so strategies looked better than they would in real trading, with
+  every test passing.
+- **Planning.** The plan that followed was a restart from a small,
+  executable design. Market data comes first, as its own milestone, because
+  every result depends on it. The not-in-this-release list is written down:
+  real-money execution is not scheduled, and more data providers and
+  timeframes wait until a concrete use case needs them.
+- **Design.** Decisions are recorded as ADRs so the next person, or agent,
+  knows why. One example: a generic config loader quietly started accepting
+  the broker API token from a config file, against the rule that secrets
+  live only in the environment. ADR-078 now collects every security rule in
+  one place so a later change can't contradict one by accident.
+- **Setup.** The old code moved to `_archive/` as a donor, ported one layer
+  at a time, each port reviewed like new work.
+- **Developing.** Agents implement most tasks. Each one is defined before it
+  starts and accepted, or sent back, by a person.
+- **Delivering.** `make build` stamps every binary with the version `git
+  describe` reports, and a user's guide documents each command.
+- **Production.** For a research tool, production is real data: downloading
+  years of broker candles, building canonical bars, and running
+  `trader data audit` to report gaps and every rejected row.
+- **Feedback again.** What the audits and backtests turn up goes back into
+  planning for the next milestone.
 
-- **Planning.** The team agrees the problem is real (several customers ask)
-  and narrows it: a read-only calendar feed of the customer's own jobs.
-  Two-way sync is out of scope. Success means a customer can subscribe in
-  their calendar app and see changes within an hour.
-- **Design.** The feed is a private URL per customer, so the design has to
-  cover who can see it and how to revoke a leaked link. That becomes two
-  tasks: generate and revoke feed links, and serve the feed.
-- **Setup.** Nothing new: the existing repository, CI and agent instructions
-  apply.
-- **Developing.** An agent takes the first task. It implements, the tests
-  pass, and review sends it back once because revoking a link didn't
-  invalidate cached copies. The second time around, it's accepted and
-  merged. The second task goes the same way.
-- **Delivering.** The feature ships behind a setting, with a help page that
-  explains how to subscribe and how to revoke a link.
-- **Production.** Monitoring shows the feed endpoint is polled far more often
-  than expected, because calendar apps refresh on their own schedule.
-- **Feedback.** That load is the most important thing the team learned. It
-  goes back into planning as caching work for the next round, along with two
-  customers asking for two-way sync.
-
-The agent did a lot of the work here. The decisions that made it a good
-feature were all made by people: narrowing the scope, deciding a leaked link
-was a risk worth designing for, sending the first change back, and reading
-production data instead of declaring victory at the merge.
+The agents did a lot of this work, and did it fast. The decisions that kept
+it honest were all made by a person: commissioning an outside review,
+cutting scope instead of adding to it, writing the deferrals down, and
+treating a passing test suite as evidence rather than a verdict.
 
 ## Why this matters
 
