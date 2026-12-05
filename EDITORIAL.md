@@ -18,6 +18,7 @@ The voice should be:
 - Project-grounded: use OttO, Trader, RedEye, and the garden system as concrete examples.
 - Delivery-aware: say what a decision means for schedule, risk, quality, or team process, not only for the code.
 - Plainspoken: avoid marketing phrasing, vague claims, and generic introductions.
+- Dry and light-hearted: subtle humor and the occasional sarcastic aside, mostly understatement and deadpan (for example, "Nobody demos the pager."). Keep it to a line here and there, and never at the expense of a fact. No setups and punchlines, no puns, no exclamation points, no smirking at the reader. "For leads" boxes, checklists and pitfall headings stay straight. The test: if a line would still make sense said with a straight face in a design review, it's the right register.
 
 Avoid:
 
@@ -104,6 +105,14 @@ Use this before updating, republishing, or promoting an article.
 - [ ] Current tools, APIs, libraries, protocols, and products are verified when likely to change.
 - [ ] The article distinguishes implemented behavior from roadmap ideas.
 - [ ] GitHub links point at current repos and active code when available.
+
+### Graphics
+
+- [ ] New articles and course lessons should have a cover image (a strong suggestion, not a hard rule) (`image:` plus `image_alt:` in front matter; originals in `assets/img/`, around 2400px wide, under 1 MB). Existing articles are not retrofitted in bulk. When one starts getting real traffic in Search Console, that's the prompt to consider whether a cover or a diagram or two would help readers.
+- [ ] Cover images may be AI-generated illustrations. Check every label against the text before publishing: generators misspell, duplicate and drop labels, and reverse arrows. If labels can't be made right, use an illustration without them.
+- [ ] Technical diagrams that carry meaning (flows, boundaries, sequences) are drawn as code (Graphviz `.dot` in `diagrams/`, or hand-written SVG), so they stay accurate and editable. Don't rely on an AI image for a diagram the text depends on.
+- [ ] Add an inline diagram only where structure matters and words alone would be harder to follow. Don't add one just to break up text.
+- [ ] Every image has alt text that says what it shows, including the labels a reader would need.
 
 ### Publication Quality
 
