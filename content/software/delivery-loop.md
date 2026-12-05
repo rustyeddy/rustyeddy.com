@@ -168,11 +168,13 @@ move.
   every result depends on it. The not-in-this-release list is written down:
   real-money execution is not scheduled, and more data providers and
   timeframes wait until a concrete use case needs them.
-- **Design.** The biggest decision drew a line through the project.
-  Research, analysis and the custom AI agents moved to a separate
-  project, Investor. Trader stayed the engine, and the only thing
-  allowed to approve an order (ADR-093). An agent can ask for a trade. It
-  can't size one, approve one, or place one. Lesson 3 covers why. Smaller
+- **Design.** The biggest decision drew lines through the project.
+  Research, analysis and the custom AI agents moved to a separate project,
+  Investor. The strategies moved to their own repository, built against
+  Trader's public SDK and run as separate programs that talk to a Trader
+  server. Trader stayed the engine, and the only thing allowed to approve
+  an order (ADR-093). An agent can ask for a trade. It can't size one,
+  approve one, or place one. Lesson 3 covers why. Smaller
   decisions get recorded as ADRs too. One came from a generic config loader
   that quietly started accepting the broker API token from a file, against
   the rule that secrets live only in the environment. ADR-078 now keeps
