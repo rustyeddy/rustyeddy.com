@@ -19,6 +19,9 @@ software:
   heading: "Where this fits"
   description: "A practical path through the software delivery notes."
   items:
+    - page: "software/delivery-loop"
+      title: "Course lesson 1: The Delivery Loop"
+      description: "The map: the delivery loop, the task loop inside it, and the decisions people keep."
     - page: "software/software-is-hard"
       title: "Software is Hard"
       description: "Start with why software projects drift and how feedback helps."
