@@ -43,7 +43,8 @@ lesson is the map.
 
 Most teams have seen the DevOps "infinity loop": plan, code, build, test,
 release, deploy, operate, monitor, and around again. It is a fair picture of
-a project, and nothing in this course contradicts it.
+a project, and nothing in this course contradicts it. It just skips the part
+where most of the work now happens.
 
 What it leaves out is the loop inside "code." Every change goes around a
 smaller loop of its own, many times per release, and that inner loop is
@@ -90,6 +91,7 @@ until a customer can use it. See the
 
 **Production: how do we keep it working?** Monitoring, incidents, patches.
 This is the part demos skip, and where the software spends most of its life.
+Nobody demos the pager.
 Lesson 7.
 
 **Feedback: what did we learn?** Bugs, requests, usage data, retrospectives.
@@ -118,7 +120,7 @@ Inside developing, every task goes around this loop:
 Agents are good at steps 2, 3 and 5, and they run them quickly. The two
 decisions in steps 1 and 4 are where a team keeps control of what it ships.
 Hand those to the same agent that does the work, and nobody is checking
-anything: the author is certifying its own change.
+anything. The author is grading its own homework, and it's a generous grader.
 [Peer Review When AI Agents Write Some of the Code](/software/peer-review/)
 covers what that review should look like.
 
@@ -130,7 +132,7 @@ one article: a new title and description. The task was clear, the change
 was small, and every automated check passed. It was reviewed and merged.
 
 The new title claimed the code ran "the same for backtests and live
-trading." It didn't. The project it described has no live trading at all.
+trading." The change was confident, well formatted, and wrong. The project it described has no live trading at all.
 The checks couldn't catch that, because nothing in a build or a link check
 knows what the project actually does. It was caught the next day, and not by
 a check: a separate rewrite of the same article, written against the
@@ -146,38 +148,58 @@ Two lessons came out of it, and both are about the decisions, not the agent:
   change can pass anything that looks reasonable. What caught it was a
   comparison of the claim against the code.
 
-## Following one request through both loops
+## Following Trader through both loops
 
-Here is a small, invented example of the whole thing working.
+Trader, my Go framework for FX strategy research, is the running example in
+this course. Here is one real trip around its delivery loop. Facts are as of
+`trader@0090b0b` (December 2026); Trader is mid-rebuild, so details will
+move.
 
-A customer of a scheduling app writes in: "I'd like to see my week's jobs in
-my phone's calendar."
+- **Feedback.** The trip starts here, because Trader already had a past. An
+  independent review in October 2026 found the architecture "more complex
+  than its current operational maturity warrants": about 79 Go packages and
+  74 decision records for a system that still only ran backtests. AI agents
+  had written much of that code, quickly and well. The agents had been
+  productive. That turned out to be the problem. The same review found the backtests left out the bid/ask
+  spread, so strategies looked better than they would in real trading, with
+  every test passing.
+- **Planning.** The plan that followed was a restart from a small,
+  executable design. Market data comes first, as its own milestone, because
+  every result depends on it. The not-in-this-release list is written down:
+  real-money execution is not scheduled, and more data providers and
+  timeframes wait until a concrete use case needs them.
+- **Design.** The biggest decision drew lines through the project.
+  Research, analysis and the custom AI agents moved to a separate project,
+  Investor. The strategies moved to their own repository, built against
+  Trader's public SDK and run as separate programs that talk to a Trader
+  server. Trader stayed the engine, and the only thing allowed to approve
+  an order (ADR-093). An agent can ask for a trade. It can't size one,
+  approve one, or place one. Lesson 3 covers why. Smaller
+  decisions get recorded as ADRs too. One came from a generic config loader
+  that quietly started accepting the broker API token from a file, against
+  the rule that secrets live only in the environment. ADR-078 now keeps
+  every security rule in one place, so the next change can't contradict one
+  by accident.
+- **Setup.** The old code moved to `_archive/` as a donor, to be ported one
+  layer at a time instead of carried over wholesale.
+- **Developing.** Agents still implement much of the work. A person
+  defines the work and approves every merge, but that approval is mostly
+  about direction: is this where the project should be going? Line-by-line
+  checking is left to tests and to reviews by other models. It's an honest
+  arrangement rather than a heroic one, and it's the same arrangement the
+  false title earlier in this lesson slipped through.
+- **Delivering.** `make build` stamps every binary with the version `git
+  describe` reports, and a user's guide documents each command.
+- **Production.** For a research tool, production is real data: downloading
+  years of broker candles, building canonical bars, and running
+  `trader data audit` to report gaps and every rejected row.
+- **Feedback again.** What the audits and backtests turn up goes back into
+  planning for the next milestone.
 
-- **Planning.** The team agrees the problem is real (several customers ask)
-  and narrows it: a read-only calendar feed of the customer's own jobs.
-  Two-way sync is out of scope. Success means a customer can subscribe in
-  their calendar app and see changes within an hour.
-- **Design.** The feed is a private URL per customer, so the design has to
-  cover who can see it and how to revoke a leaked link. That becomes two
-  tasks: generate and revoke feed links, and serve the feed.
-- **Setup.** Nothing new: the existing repository, CI and agent instructions
-  apply.
-- **Developing.** An agent takes the first task. It implements, the tests
-  pass, and review sends it back once because revoking a link didn't
-  invalidate cached copies. The second time around, it's accepted and
-  merged. The second task goes the same way.
-- **Delivering.** The feature ships behind a setting, with a help page that
-  explains how to subscribe and how to revoke a link.
-- **Production.** Monitoring shows the feed endpoint is polled far more often
-  than expected, because calendar apps refresh on their own schedule.
-- **Feedback.** That load is the most important thing the team learned. It
-  goes back into planning as caching work for the next round, along with two
-  customers asking for two-way sync.
-
-The agent did a lot of the work here. The decisions that made it a good
-feature were all made by people: narrowing the scope, deciding a leaked link
-was a risk worth designing for, sending the first change back, and reading
-production data instead of declaring victory at the merge.
+The agents did a lot of this work, and did it fast. The decisions that kept
+it honest were all made by a person: asking for an independent
+review, cutting scope instead of adding to it, writing the deferrals down,
+and treating a passing test suite as evidence rather than a verdict.
 
 ## Why this matters
 
@@ -209,7 +231,7 @@ production says so. Teams that measure only merges measure the cheap part.
 ### Measuring the inner loop's speed
 
 "The agent closes ten tasks a day" says nothing about whether customers got
-anything. Watch how long an idea takes to reach production, and what
+anything. No customer has ever asked how many tasks your agent closed. Watch how long an idea takes to reach production, and what
 production teaches you.
 
 ## How to use this course
@@ -221,8 +243,8 @@ that puts it all together as one checklist. You can use it two ways:
   each piece as you go.
 - **Assessing a project you already run:** read the lesson for the activity
   that hurts most, and fill in the gaps there first. Most teams under
-  pressure have a strong developing step and weak delivering, production and
-  feedback steps.
+pressure have a strong developing step and weak delivering, production and
+feedback steps. That's not a coincidence: developing is the fun part.
 
 Either way, tailor it. A two-person team with low-risk software needs far
 less ceremony than a team whose software moves money or flies on aircraft.
