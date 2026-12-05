@@ -169,8 +169,8 @@ move.
   real-money execution is not scheduled, and more data providers and
   timeframes wait until a concrete use case needs them.
 - **Design.** The biggest decision drew a line through the project.
-  Research, strategies, indicators and the custom AI agents moved to a
-  separate project, Investor. Trader stayed the engine, and the only thing
+  Research, analysis and the custom AI agents moved to a separate
+  project, Investor. Trader stayed the engine, and the only thing
   allowed to approve an order (ADR-093). An agent can ask for a trade. It
   can't size one, approve one, or place one. Lesson 3 covers why. Smaller
   decisions get recorded as ADRs too. One came from a generic config loader
@@ -180,8 +180,12 @@ move.
   by accident.
 - **Setup.** The old code moved to `_archive/` as a donor, to be ported one
   layer at a time instead of carried over wholesale.
-- **Developing.** Agents still implement much of the work. Each change is
-  defined before it starts and accepted, or sent back, by a person.
+- **Developing.** Agents still implement much of the work. A person
+  defines the work and approves every merge, but that approval is mostly
+  about direction: is this where the project should be going? Line-by-line
+  checking is left to tests and to reviews by other models. It's an honest
+  arrangement rather than a heroic one, and it's the same arrangement the
+  false title earlier in this lesson slipped through.
 - **Delivering.** `make build` stamps every binary with the version `git
   describe` reports, and a user's guide documents each command.
 - **Production.** For a research tool, production is real data: downloading
