@@ -172,7 +172,11 @@ move.
   Research, analysis and the custom AI agents moved to a separate project,
   Investor. The strategies moved to their own repository, built against
   Trader's public SDK and run as separate programs that talk to a Trader
-  server. Trader stayed the engine, and the only thing allowed to approve
+  server, and experiment results go to an archive called Portfolio. Those
+  two are private, and not because there's a money machine hidden in them.
+  Trader is an engine for testing ideas efficiently; it makes no claim to
+  have found one that works, and keeping the rest private means nobody has
+  to wonder. Trader stayed the engine, and the only thing allowed to approve
   an order (ADR-093). An agent can ask for a trade. It can't size one,
   approve one, or place one. Lesson 3 covers why. Smaller
   decisions get recorded as ADRs too. One came from a generic config loader
