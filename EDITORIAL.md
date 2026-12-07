@@ -27,6 +27,8 @@ Avoid:
 - AI-sounding second-person product copy.
 - Long historical digressions before the engineering problem is clear.
 - Publishing visible TODOs, localhost links, merge conflict markers, or draft notes.
+- Any claim or hint that Trader, a strategy, a backtest or an agent has found a profitable trading edge, and anything that reads like "this makes money." Trader is presented as an engine for testing strategy ideas efficiently, never as evidence that one works. Don't quote returns, win rates or equity curves as results, don't name a strategy as successful, and don't use language from get-rich trading marketing.
+- Exposing anything from the private Strategies and Portfolio repositories that could reveal or imply an edge (parameters, signals, instruments traded, results). Short snippets that teach an engineering point (structure, interfaces, testing, how an experiment is recorded) are fine.
 
 ## Content Types
 
