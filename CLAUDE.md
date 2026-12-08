@@ -131,7 +131,7 @@ sourced from `iot/iot-system-architecture-otto.md`,
   enough.
 - `data/references.yml` is a curated link list but is **not currently
   rendered** by any layout. If you want it on the site, write a
-  partial that reads `site.Data.references` and include it where
+  partial that reads `hugo.Data.references` and include it where
   appropriate.
 - `content/_index.md` is small on purpose. The numbered topic list
   that used to live there was removed because the homepage cards

@@ -1,5 +1,5 @@
 baseURL: https://rustyeddy.com/
-languageCode: en-us
+locale: en-US
 title: Rusty Eddy
 publishDir: docs
 enableGitInfo: true
