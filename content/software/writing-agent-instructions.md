@@ -95,22 +95,18 @@ Trader policy.
 
 ### Tie each rule to a real failure
 
-This site's `AGENTS.md` has seven short rules. The one that shows the pattern
-best is rule 6:
+This site's `AGENTS.md` has six short rules. The one that shows the pattern
+best is rule 4:
 
-> Always double-quote `title:` and `summary:` values in front matter
-> (e.g. `title: "Money in Go: Fixed-Point Types"`). An unquoted colon is
-> invalid YAML and breaks the Hugo build, even in a draft.
-> `scripts/check-metadata` (run by `make check-site`) catches this.
+> Never push to `master`: it auto-deploys. Work on a branch and open a
+> pull request for review.
 
-Three things make it a good rule. It states the behavior (quote the value).
-It says why (a real build break). And it names the check that enforces it,
-so an agent that ignores the rule gets caught by `make check-site` instead
-of by a reader. A rule with no reason invites an agent to decide it doesn't
-apply; a rule with no enforcement depends on every agent remembering it.
-
-Rule 4 works the same way: "Never push to `master`: it auto-deploys. Work on
-a branch and open a pull request for review." The reason is in the sentence.
+It states the behavior (work on a branch) and says why in the same
+sentence (a push to `master` goes straight to readers). A rule with no
+reason invites an agent to decide it doesn't apply. Where you can, also
+name the check that enforces a rule, so an agent that ignores it gets
+caught by the check instead of by a reader. A rule with no enforcement
+depends on every agent remembering it.
 
 ## One source of truth, thin adapters per tool
 
@@ -188,8 +184,7 @@ this:
 That was the design. It didn't work as designed for Claude Code, because
 `CLAUDE.md` never imported `AGENTS.md`. With both files present and default
 settings, Claude reads only `CLAUDE.md`, so a default Claude session here
-didn't load the seven `AGENTS.md` rules, including "never push to `master`"
-and "quote `title:`".
+didn't load the `AGENTS.md` rules, including "never push to `master`".
 Review of the pull request for this page caught it. The fix was one line,
 `@AGENTS.md`, at the top of `CLAUDE.md`
 ([pull request 215](https://github.com/rustyeddy/rustyeddy.com/pull/215)).
