@@ -162,9 +162,9 @@ was small, and every automated check passed. It was reviewed and merged.
 
 The new title claimed the code ran "the same for backtests and live
 trading." The change was confident, well formatted, and *wrong*. The
-Trader it described, the rebuild, has no live trading yet. The old
-Trader did place orders in an OANDA demo account, but that code had
-been archived.
+Trader it described, the rebuild, had no live trading at the time.
+The old Trader did place orders in an OANDA demo account, but that
+code had been archived.
 
 > Trader had gone through a rewrite because these exact principles
 > were not followed. I had allowed the agents to pretty much do
@@ -200,12 +200,13 @@ this course. Here is one real trip around its delivery loop. Facts are as of
 `trader@0090b0b` (December 2026); Trader is mid-rebuild, so details will
 move.
 
-- **The Rub.** The trip starts here, because Trader already had a past. An
-  independent review in October 2026 found the architecture "more complex
-  than its current operational maturity warrants": about 79 Go packages and
-  74 decision records. It ran backtests and studies, placed orders,
-  printed account summaries, and traded in an OANDA demo account,
-  which uses the same API as a real-money account at a different URL.
+- **Feedback: the rub.** The trip starts here, because Trader already
+  had a past. An independent review in October 2026 found the
+  architecture "more complex than its current operational maturity
+  warrants": about 79 Go packages and 74 decision records. It ran
+  backtests and studies, placed orders, printed account summaries, and
+  traded in an OANDA demo account, which uses the same API as a
+  real-money account at a different URL.
 
   AI agents had written much of that code quickly. Each individual
   hunk of code was fine; the agents had been productive. That turned
@@ -235,12 +236,10 @@ move.
   real-money execution is not scheduled, and more data providers and
   timeframes wait until a concrete use case needs them.
 
-  Known limits are written down too. Backtests don't yet include the
-  bid/ask spread, so their results run optimistic. That was never a
-  surprise: it was planned work that hadn't been reached, and it had
-  nothing to do with the restart. Some historical data has no bid/ask
-  at all, so for that data the spread will always have to be
-  simulated.
+  Some limits were known and planned from the start, and the bid/ask
+  spread is one. Backtests now include the spread when the data has
+  bid/ask prices. Some historical data doesn't, and for that data the
+  spread has to be simulated, if we want it at all.
 
 - **Design.** The biggest decision drew lines through the project.
   Research, analysis, strategies and the custom AI agents moved to a
