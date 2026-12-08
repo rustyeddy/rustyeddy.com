@@ -95,7 +95,7 @@ Trader policy.
 
 ### Tie each rule to a real failure
 
-This site's `AGENTS.md` has six short rules. The one that shows the pattern
+This site's `AGENTS.md` has seven short rules. The one that shows the pattern
 best is rule 4:
 
 > Never push to `master`: it auto-deploys. Work on a branch and open a
@@ -322,6 +322,15 @@ The rule exists because of review feedback, not because it sounded sensible.
 Remove a rule when automation makes it redundant. If a linter now catches it,
 the sentence only costs context. Keep task-specific lessons in the issue or
 pull request unless they generalize.
+
+Remove a rule nobody asked for, too. Agents write instruction files as
+readily as they write code, and a rule that sounds sensible is easy to
+add. This site's `AGENTS.md` once told every agent to double-quote
+`title:` and `summary:` in front matter. An agent wrote it, I never
+wanted it, and it stayed until it got in my way. It came back narrower,
+as the rule I actually needed: no bare colons in front-matter values.
+The owner decides what's in the file. Rules that matter and are missing
+get added; rules that don't matter get removed.
 
 ## Common failure modes
 
