@@ -8,7 +8,7 @@ categories: ["Software Engineering"]
 summary: "A proof of concept answers whether something can be done; production makes it something other people can rely on. AI agents made the first cheap. Promote on purpose, with a checklist, not by momentum."
 ---
 
-## For leads
+## Key points
 
 When someone shows you an impressive demo and asks whether you can ship it,
 the useful first question is which of two things it is:

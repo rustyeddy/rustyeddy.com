@@ -29,7 +29,7 @@ summary: >-
 *Lesson 1 of a free course on delivering software with AI on the team.
 New lessons arrive by email when you [join the email list](/newsletter/).*
 
-## For leads
+## Key points
 
 Delivering software is not a linear race from beginning to end; it is
 done in cycles, or loops. Specifically, two loops, one inside the other:

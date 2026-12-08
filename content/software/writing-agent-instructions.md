@@ -9,7 +9,7 @@ image: "/img/agents.jpg"
 image_alt: "Three robots study a printed project plan at a workbench, in front of a chalkboard with diagrams labeled Agent Instructions and Project Specification."
 ---
 
-## For leads
+## Key points
 
 If your team uses coding agents, five requirements cover most of the risk.
 Put them in your team standard and point developers at this page for the how.
@@ -320,7 +320,8 @@ Add a rule when the same correction shows up in review more than once. This
 site's positioning document is an example. Agents kept reframing pages the
 wrong way, so [pull request 212](https://github.com/rustyeddy/rustyeddy.com/pull/212)
 added a rule for reference how-tos: keep the full practitioner depth and add a
-short "For leads" summary, instead of writing a shortened copy for managers.
+short summary at the top (now headed "Key points"), instead of writing a
+shortened copy for managers.
 The rule exists because of review feedback, not because it sounded sensible.
 
 Remove a rule when automation makes it redundant. If a linter now catches it,

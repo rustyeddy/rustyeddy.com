@@ -9,7 +9,7 @@ categories: ["Software Engineering"]
 summary: "Test-driven development when AI agents write some of the code: unit, integration, system, and acceptance tests, who owns them, and how to keep an agent from making the code and its tests agree without being right."
 ---
 
-## For leads
+## Key points
 
 When AI agents write some of your code, tests become the contract they work
 to, and the main evidence that their work is right. Require four things:

@@ -8,7 +8,7 @@ tags: ["Use Cases", "Customer Discovery", "Requirements", "AI Agents", "Software
 categories: ["Software Engineering"]
 ---
 
-## For leads
+## Key points
 
 Use cases are the first step in the delivery series, and the one AI changes
 least. Require three things:
