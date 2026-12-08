@@ -1,29 +1,29 @@
 ---
 title: "The Software Delivery Loop: From Idea to Production and Back, with AI on the Team"
-description: >
-  "Lesson 1 of a free course: the delivery loop and the developer task
+description: >-
+  Lesson 1 of a free course: the delivery loop and the developer task
   loop inside it, where AI agents fit, and the decisions that stay
-  with people."
+  with people.
 date: 2026-12-04
 weight: 5
 course_lesson: 1
 image: "/img/the-two-loops.jpeg"
-image_alt: >
-  "Watercolor illustration of software delivery as an infinity loop
+image_alt: >-
+  Watercolor illustration of software delivery as an infinity loop
   drawn as a race track. The left loop, labeled build, many trips per
   release, holds the developer task loop: define the task, implement,
   build and test, integrate, and review, with defining the task and
   review marked as decisions a person makes. The right loop, labeled
   run and learn, one trip per release, runs through deliver,
   production, feedback, planning and design. A signpost at the
-  crossing marks the release decision, made by a person." 
+  crossing marks the release decision, made by a person.
 tags: ["Software Delivery", "AI Agents", "Software Engineering", "Engineering Management", "Course"]
 categories: ["Software Engineering"]
-summary: >
-  "Software delivery runs as two loops: the project's delivery loop,
+summary: >-
+  Software delivery runs as two loops: the project's delivery loop,
   and the developer task loop that runs inside it many times per
   release. AI agents do most of their work in the inner loop. People
-  decide what goes in and whether what comes out is accepted." 
+  decide what goes in and whether what comes out is accepted.
 ---
 
 *Lesson 1 of a free course on delivering software with AI on the team.
@@ -31,8 +31,8 @@ New lessons arrive by email when you [join the email list](/newsletter/).*
 
 ## For leads
 
-Delivering software is not a linear race from beginning to the end, it
-is done in cycles, or loops, specifically two loops, one inside the other:
+Delivering software is not a linear race from beginning to end; it is
+done in cycles, or loops. Specifically, two loops, one inside the other:
 
 1. **The delivery loop** is the project's loop: decide what to build, design
    it, set up how the team works, build it, deliver it, run it, and learn
@@ -42,13 +42,13 @@ is done in cycles, or loops, specifically two loops, one inside the other:
    integrate.
 
 AI agents now can do much of the work inside the task loop, and they
-do it fast, really fast.  That makes the points where a person decides
-matter even more than before, definently not less:
+do it fast, really fast. That makes the points where a person decides
+matter even more than before, definitely not less:
 
 - **A person decides what goes into the loop.** Which problem, which task,
   and what "done" means.
 - **A person decides whether what comes out is accepted.** Passing checks is
-  evidence of correctness but it should never be the substitute for a
+  evidence of correctness, but it should never be the substitute for a
   human decision.
 - **The loop doesn't stop at the merge.** Delivery, production and feedback
   are where most of the cost and risk live, and agents speed up none of them
@@ -81,18 +81,18 @@ the two sides cross is the release decision.
 
 Each activity answers one question. The activities overlap and repeat:
 for example you will revisit design after production teaches you
-something, and testing starts long before anything is delivered. Again
-this is not a one time pass through, or waterfall which a small team
-may move through several iterations in an afternoon.
+something, and testing starts long before anything is delivered. Again,
+this is not a one-time pass or a waterfall; a small team may go around
+several times in an afternoon.
 
 **Planning: what problem are we solving?** Who the customer is, what outcome
 they need, and how you'll know you delivered it. This is also where you
 decide what the first release does *not* include. [Use cases](/software/use-cases/)
 are one way to write user goals down before anyone designs a solution.
 
-To embrace a popular (but well coined) term, you'll determine what the
-_minimum viable product_ (MVP) is going to be. Or breaking down to
-_minimum viable feature_.
+To embrace a popular (if well-worn) term, you'll determine what the
+*minimum viable product* (MVP) is going to be, or, broken down further,
+the *minimum viable feature*.
 
 Lesson 2 covers planning.
 
@@ -116,8 +116,8 @@ until a customer can use it. See the
 
 **Production: how do we keep it working?** Monitoring, incidents, patches.
 This is the part demos skip, and where the software spends most of its
-life. After all successful software will take on a life well beyond
-the demo, and nobody demos a pager going off at 3a.m. Lesson 7.
+life. After all, successful software takes on a life well beyond the
+demo, and nobody demos a pager going off at 3 a.m. Lesson 7.
 
 **Feedback: what did we learn?** Bugs, requests, usage data, retrospectives.
 Feedback is what turns the line from idea to production into a loop: it
@@ -149,9 +149,9 @@ anything. The author is grading its own homework, and it's a generous grader.
 [Peer Review When AI Agents Write Some of the Code](/software/peer-review/)
 covers what that review should look like.
 
-Don't tell anyone but we can have different models review code, for
-example Copilot/GPT can review code written by Claude, but that should
-not leave the human off hte hook.
+Don't tell anyone, but we can have different models review code: for
+example, Copilot/GPT can review code written by Claude. That doesn't
+let the human off the hook.
 
 ### A real example from this site
 
@@ -161,22 +161,25 @@ one article: a new title and description. The task was clear, the change
 was small, and every automated check passed. It was reviewed and merged.
 
 The new title claimed the code ran "the same for backtests and live
-trading." The change was confident, well formatted, and _wrong_. The
-project it described has no live trading at all (any more).  
+trading." The change was confident, well formatted, and *wrong*. The
+Trader it described, the rebuild, has no live trading yet. The old
+Trader did place orders in an OANDA demo account, but that code had
+been archived.
 
-> Trader had gone through a rewrite because these exact principals
+> Trader had gone through a rewrite because these exact principles
 > were not followed. I had allowed the agents to pretty much do
-> whatever they wanted and the repo had gotten out of control, but
-> that will be a story for later in this course.
+> whatever they wanted and the repo had gotten out of control. That
+> story is coming up later in this lesson.
 
 The checks couldn't catch that, because nothing in a build or a link
 check knows what the project actually does. It was caught the next
 day, and not by a check: a separate rewrite of the same article,
-written against the project's code. Reconciling the two exposed the
-false claim, and the article was corrected.
+written against the project's current code, had to be merged on top
+of it. Reconciling the two exposed the false claim, and the article
+was corrected.
 
 Two lessons came out of it, and both are about managing the project
-effectively. 
+effectively.
 
 - **Passing checks is not acceptance.** Checks cover what someone thought to
   automate. Whether a claim is true about your product is a judgment the
@@ -185,10 +188,10 @@ effectively.
   change can pass anything that looks reasonable. What caught it was a
   comparison of the claim against the code.
 
-In a similar vien we will see later that 100% successful pass at _unit
-tests_ does not ensure a properly running system.  It is a great
-indicator that the support code is solid, but it can not verify the
-program is doing what it needs to be doing.
+In a similar vein, we'll see later that a 100% pass rate on *unit
+tests* doesn't ensure a properly running system. It's a great
+indicator that the supporting code is solid, but it cannot verify that
+the program does what it needs to do.
 
 ## Following Trader through both loops
 
@@ -197,33 +200,34 @@ this course. Here is one real trip around its delivery loop. Facts are as of
 `trader@0090b0b` (December 2026); Trader is mid-rebuild, so details will
 move.
 
-- **The Rub** The trip starts here, because Trader already had a past. An
+- **The Rub.** The trip starts here, because Trader already had a past. An
   independent review in October 2026 found the architecture "more complex
   than its current operational maturity warrants": about 79 Go packages and
-  74 decision records for a system that ran backtests, studies and did
-  paper trading in OandA paper accounts. 
-  
+  74 decision records. It ran backtests and studies, placed orders,
+  printed account summaries, and traded in an OANDA demo account,
+  which uses the same API as a real-money account at a different URL.
+
   AI agents had written much of that code quickly. Each individual
-  hunk of code was fine, the agents had been productive. That turned
-  out to be the problem. 
-  
-  Individual hunks of code where written pretty well, they
-  accomplished the task at hand, but we ended up with duplicate
-  implementations of basic functionality like fix point math. 
-  
+  hunk of code was fine; the agents had been productive. That turned
+  out to be the problem.
+
+  Each hunk accomplished the task at hand, but we ended up with
+  duplicate implementations of basic functionality like fixed-point
+  math.
+
   We also ended up with a system that had all market data going
-  through a well designed _DataManager_ but other parts of code that
+  through a well designed *DataManager* but other parts of code that
   would circumvent the DataManager altogether.
-  
-  Worst part we hand a broker/account/strategy interface that got
-  overly abstract and complex to a point it was becoming difficult to
-  reason about. That was my fault I started letting the agents take over.
+
+  Worst of all, we had a broker/account/strategy interface that had
+  become so abstract and complex it was difficult to reason about.
+  That was my fault: I had started letting the agents take over.
 
   > I found it is easy to just let an agent get a task done and move
-  > on to the next peice. But I had to realize an agent is going to
-  > take the path of least resistence for it's task at hand and not
-  > necessarily build according to the big picture and over elegance
-  > of the code was not an agents priority.
+  > on to the next piece. But I had to realize that an agent takes the
+  > path of least resistance for the task at hand. It doesn't
+  > necessarily build according to the big picture, and the overall
+  > elegance of the code was not an agent's priority.
 
 - **Planning - Take 2.** The plan that followed was a restart from a small,
   executable design. Market data comes first, as its own milestone, because
@@ -231,22 +235,29 @@ move.
   real-money execution is not scheduled, and more data providers and
   timeframes wait until a concrete use case needs them.
 
+  Known limits are written down too. Backtests don't yet include the
+  bid/ask spread, so their results run optimistic. That was never a
+  surprise: it was planned work that hadn't been reached, and it had
+  nothing to do with the restart. Some historical data has no bid/ask
+  at all, so for that data the spread will always have to be
+  simulated.
+
 - **Design.** The biggest decision drew lines through the project.
   Research, analysis, strategies and the custom AI agents moved to a
-  separate project.
-  
-  The strategies built against Trader's public SDK and run as separate
-  programs that talk to a Trader server, and experiment results go to
-  an archive called Portfolio. The new strategies repo is private, and
-  not because there's a money machine hidden in it.  
-  
+  separate repository, Strategies.
+
+  The strategies are built against Trader's public SDK and run as
+  separate programs that talk to a Trader server, and experiment
+  results go to an archive called Portfolio. The Strategies repo is
+  private, and not because there's a money machine hidden in it.
+
   Trader is an engine for testing ideas efficiently and executing
   strategies; it makes no claim to have found an edge or make anybody
   rich.
-  
-  Strategy agents can ask for a trade, but they can not size, approve
-  or place orders. Lesson 3 covers why. 
-  
+
+  Strategy agents can ask for a trade, but they cannot size, approve
+  or place orders. Lesson 3 covers why.
+
   Smaller decisions get recorded as ADRs too. One came from a generic
   config loader that quietly started accepting the broker API token
   from a file, against the rule that secrets live only in the
@@ -277,19 +288,19 @@ independent review, cutting scope instead of adding to it, writing the
 deferrals down, and treating a passing test suite as evidence rather
 than a verdict.
 
-This process has become eye opening. It really is a paradigm shift
-from a software engineer sitting at a desk iterating through the code,
-compile, test, debug, code loops for the majority of the time, to
-overseeing projects. If that project is of significant size and
-complexity the importance is staying on top of the architecture and
-direction at a high speed.
+This process has been eye-opening. It really is a paradigm shift: from
+a software engineer sitting at a desk iterating through code, compile,
+test, debug loops most of the time, to overseeing projects. On a
+project of significant size and complexity, what matters is staying on
+top of the architecture and direction while everything moves at high
+speed.
 
 ## Why this matters
 
 When agents make the task loop fast, the delivery loop doesn't speed up to
 match. Changes pile up waiting for review. Features merge that nobody planned
 how to deliver. Production problems arrive faster than the team can learn from
-them. 
+them.
 
 The fix isn't to slow the agents down. It's to make sure every
 activity in the outer loop has an owner, and that the two decisions in
@@ -317,8 +328,9 @@ production says so. Teams that measure only merges measure the cheap part.
 ### Measuring the inner loop's speed
 
 "The agent closes ten tasks a day" says nothing about whether customers got
-anything. No customer has ever asked how many tasks your agent closed. Watch how long an idea takes to reach production, and what
-production teaches you.
+anything. No customer has ever asked how many tasks your agent closed.
+Watch how long an idea takes to reach production, and what production
+teaches you.
 
 ## How to use this course
 
