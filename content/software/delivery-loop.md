@@ -201,9 +201,10 @@ this course. Here is one real trip around its delivery loop. Facts are as of
 move.
 
 - **The Rub.** The trip starts here, because Trader already had a
-  past. An independent review in October 2026 found the
+  past. A review of the repository in October 2026 found the
   architecture "more complex than its current operational maturity
-  warrants": about 79 Go packages and 74 decision records. It ran
+  warrants": about 79 Go packages, 172,000 lines of Go (75,000 of
+  them outside the tests), and 74 decision records. It ran
   backtests and studies, placed orders, printed account summaries, and
   traded in an OANDA demo account, which uses the same API as a
   real-money account at a different URL.
@@ -230,11 +231,18 @@ move.
   > necessarily build according to the big picture, and the overall
   > elegance of the code was not an agent's priority.
 
-- **Planning - Take 2.** The plan that followed was a restart from a small,
-  executable design. Market data comes first, as its own milestone, because
-  every result depends on it. The not-in-this-release list is written down:
-  real-money execution is not scheduled, and more data providers and
-  timeframes wait until a concrete use case needs them.
+- **Planning - Take 2.** The review recommended selective
+  simplification, not a rewrite. I proposed a clean restart instead,
+  and after some back-and-forth the reviewer agreed. Refactoring
+  75,000 lines of tangled code would have been a buggy, error-prone
+  mess and taken far more energy than starting clean, and I didn't
+  want to refactor all that code.
+
+  The plan was a restart from a small, executable design. Market data
+  comes first, as its own milestone, because every result depends on
+  it. The not-in-this-release list is written down: real-money
+  execution is not scheduled, and more data providers and timeframes
+  wait until a concrete use case needs them.
 
   Some limits were known and planned from the start, and the bid/ask
   spread is one. Backtests now include the spread when the data has
@@ -282,10 +290,10 @@ move.
   planning for the next milestone.
 
 The agents did a lot of this work, and they did it fast. The decisions
-that kept it honest were all made by a person: asking for an
-independent review, cutting scope instead of adding to it, writing the
-deferrals down, and treating a passing test suite as evidence rather
-than a verdict.
+that kept it honest were all made by a person: asking for a review,
+choosing to restart rather than refactor, cutting scope instead of
+adding to it, writing the deferrals down, and treating a passing test
+suite as evidence rather than a verdict.
 
 This process has been eye-opening. It really is a paradigm shift: from
 a software engineer sitting at a desk iterating through code, compile,
