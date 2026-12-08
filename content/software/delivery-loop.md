@@ -200,8 +200,8 @@ this course. Here is one real trip around its delivery loop. Facts are as of
 `trader@0090b0b` (December 2026); Trader is mid-rebuild, so details will
 move.
 
-- **Feedback: the rub.** The trip starts here, because Trader already
-  had a past. An independent review in October 2026 found the
+- **The Rub.** The trip starts here, because Trader already had a
+  past. An independent review in October 2026 found the
   architecture "more complex than its current operational maturity
   warrants": about 79 Go packages and 74 decision records. It ran
   backtests and studies, placed orders, printed account summaries, and
@@ -278,7 +278,7 @@ move.
 - **Production.** For a research tool, production is real data: downloading
   years of broker candles, building canonical bars, and running
   `trader data audit` to report gaps and every rejected row.
-- **Feedback again.** What the audits and backtests turn up goes back into
+- **Feedback.** What the audits and backtests turn up goes back into
   planning for the next milestone.
 
 The agents did a lot of this work, and they did it fast. The decisions
