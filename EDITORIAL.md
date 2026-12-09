@@ -18,7 +18,7 @@ The voice should be:
 - Project-grounded: use OttO, Trader, RedEye, and the garden system as concrete examples.
 - Delivery-aware: say what a decision means for schedule, risk, quality, or team process, not only for the code.
 - Plainspoken: avoid marketing phrasing, vague claims, and generic introductions.
-- Dry and light-hearted: subtle humor and the occasional sarcastic aside, mostly understatement and deadpan (for example, "Nobody demos the pager."). Keep it to a line here and there, and never at the expense of a fact. No setups and punchlines, no puns, no exclamation points, no smirking at the reader. "For leads" boxes, checklists and pitfall headings stay straight. The test: if a line would still make sense said with a straight face in a design review, it's the right register.
+- Dry and light-hearted: subtle humor and the occasional sarcastic aside, mostly understatement and deadpan (for example, "nobody demos a pager going off at 3 a.m."). Keep it to a line here and there, and never at the expense of a fact. No setups and punchlines, no puns, no exclamation points, no smirking at the reader. "Key points" boxes, checklists and pitfall headings stay straight. The test: if a line would still make sense said with a straight face in a design review, it's the right register.
 
 Avoid:
 
