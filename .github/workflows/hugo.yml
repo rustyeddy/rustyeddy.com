@@ -32,8 +32,6 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      HUGO_VERSION: 0.152.2
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -42,9 +40,17 @@ jobs:
 
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb \
-            https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+          set -euo pipefail
+          release=$(curl -fsSL https://api.github.com/repos/gohugoio/hugo/releases/latest)
+          package_url=$(jq -er '
+            .tag_name as $tag
+            | .assets[]
+            | select(.name == ("hugo_extended_" + ($tag | ltrimstr("v")) + "_linux-amd64.deb"))
+            | .browser_download_url
+          ' <<< "$release")
+          curl -fsSL "$package_url" -o "$RUNNER_TEMP/hugo.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
 
       # Resized images are regenerated from assets/ on every build; caching
       # them keeps deploys fast. The key changes whenever an image or the

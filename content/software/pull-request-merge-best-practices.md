@@ -10,7 +10,7 @@ categories: ["Software Engineering"]
 summary: "Pull request merge best practices for teams where people and AI agents both open pull requests: who approves, how pull requests and issues link, which merge method to use, and how auto-merge, merge queues and Agent Merge fit the review gate."
 ---
 
-## For leads
+## Key points
 
 The merge is the moment a change becomes part of the product. These are the
 pull request merge best practices that matter most once AI agents open some

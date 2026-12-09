@@ -9,7 +9,7 @@ categories: ["Software Engineering"]
 summary: "A practical guide to Git history, branches, pull requests, and tags as the permanent record of a software project, and the extra discipline a team needs when AI agents commit too."
 ---
 
-## For leads
+## Key points
 
 When AI agents commit code, version control is how you keep track of what
 they did. Require four things:

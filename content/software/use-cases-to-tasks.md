@@ -8,7 +8,7 @@ tags: ["Use Cases", "Tasks", "Acceptance Tests", "Kanban", "AI Agents", "Softwar
 categories: ["Software Engineering"]
 ---
 
-## For leads
+## Key points
 
 When AI coding agents pick up some of your team's tasks, the task card stops
 being a reminder and becomes the specification. Require three things before
