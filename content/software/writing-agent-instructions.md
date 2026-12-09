@@ -9,7 +9,7 @@ image: "/img/agents.jpg"
 image_alt: "Three robots study a printed project plan at a workbench, in front of a chalkboard with diagrams labeled Agent Instructions and Project Specification."
 ---
 
-## For leads
+## Key points
 
 If your team uses coding agents, five requirements cover most of the risk.
 Put them in your team standard and point developers at this page for the how.
@@ -96,21 +96,17 @@ Trader policy.
 ### Tie each rule to a real failure
 
 This site's `AGENTS.md` has seven short rules. The one that shows the pattern
-best is rule 6:
+best is rule 4:
 
-> Always double-quote `title:` and `summary:` values in front matter
-> (e.g. `title: "Money in Go: Fixed-Point Types"`). An unquoted colon is
-> invalid YAML and breaks the Hugo build, even in a draft.
-> `scripts/check-metadata` (run by `make check-site`) catches this.
+> Never push to `master`: it auto-deploys. Work on a branch and open a
+> pull request for review.
 
-Three things make it a good rule. It states the behavior (quote the value).
-It says why (a real build break). And it names the check that enforces it,
-so an agent that ignores the rule gets caught by `make check-site` instead
-of by a reader. A rule with no reason invites an agent to decide it doesn't
-apply; a rule with no enforcement depends on every agent remembering it.
-
-Rule 4 works the same way: "Never push to `master`: it auto-deploys. Work on
-a branch and open a pull request for review." The reason is in the sentence.
+It states the behavior (work on a branch) and says why in the same
+sentence (a push to `master` goes straight to readers). A rule with no
+reason invites an agent to decide it doesn't apply. Where you can, also
+name the check that enforces a rule, so an agent that ignores it gets
+caught by the check instead of by a reader. A rule with no enforcement
+depends on every agent remembering it.
 
 ## One source of truth, thin adapters per tool
 
@@ -188,8 +184,7 @@ this:
 That was the design. It didn't work as designed for Claude Code, because
 `CLAUDE.md` never imported `AGENTS.md`. With both files present and default
 settings, Claude reads only `CLAUDE.md`, so a default Claude session here
-didn't load the seven `AGENTS.md` rules, including "never push to `master`"
-and "quote `title:`".
+didn't load the `AGENTS.md` rules, including "never push to `master`".
 Review of the pull request for this page caught it. The fix was one line,
 `@AGENTS.md`, at the top of `CLAUDE.md`
 ([pull request 215](https://github.com/rustyeddy/rustyeddy.com/pull/215)).
@@ -320,12 +315,22 @@ Add a rule when the same correction shows up in review more than once. This
 site's positioning document is an example. Agents kept reframing pages the
 wrong way, so [pull request 212](https://github.com/rustyeddy/rustyeddy.com/pull/212)
 added a rule for reference how-tos: keep the full practitioner depth and add a
-short "For leads" summary, instead of writing a shortened copy for managers.
+short summary at the top (now headed "Key points"), instead of writing a
+shortened copy for managers.
 The rule exists because of review feedback, not because it sounded sensible.
 
 Remove a rule when automation makes it redundant. If a linter now catches it,
 the sentence only costs context. Keep task-specific lessons in the issue or
 pull request unless they generalize.
+
+Remove a rule nobody asked for, too. Agents write instruction files as
+readily as they write code, and a rule that sounds sensible is easy to
+add. This site's `AGENTS.md` once told every agent to double-quote
+`title:` and `summary:` in front matter. An agent wrote it, I never
+wanted it, and it stayed until it got in my way. It came back narrower,
+as the rule I actually needed: no bare colons in front-matter values.
+The owner decides what's in the file. Rules that matter and are missing
+get added; rules that don't matter get removed.
 
 ## Common failure modes
 

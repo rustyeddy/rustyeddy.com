@@ -9,7 +9,7 @@ categories: ["Software Engineering"]
 summary: "Kanban for mixed teams of developers and AI coding agents: cards written so an agent can execute them, exit criteria that can be checked, WIP limits on review, and a human gate before Done."
 ---
 
-## For leads
+## Key points
 
 If some of your team's work is done by AI coding agents, the board is where
 you keep control of it. Four requirements cover most of the risk:

@@ -9,7 +9,7 @@ categories: ["Software Engineering"]
 summary: "A practical guide to code review when AI agents write some of the code: what authors prepare, what reviewers check, how to review an agent's pull request, and why the review has to be independent and recorded."
 ---
 
-## For leads
+## Key points
 
 When AI agents write some of your code, review is the gate that decides what
 reaches production. Require five things:
