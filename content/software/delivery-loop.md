@@ -1,22 +1,22 @@
 ---
 title: "The Software Delivery Loop: From Idea to Production and Back, with AI on the Team"
 description: >
-  "Lesson 1 of a free course: the delivery loop and the developer task
+  Lesson 1 of a free course: the delivery loop and the developer task
   loop inside it, where AI agents fit, and the decisions that stay
-  with people."
+  with people.
 date: 2026-12-04
 weight: 5
 course_lesson: 1
 image: "/img/the-two-loops.jpeg"
 image_alt: >
-  "Watercolor illustration of software delivery as an infinity loop
+  Watercolor illustration of software delivery as an infinity loop
   drawn as a race track. The left loop, labeled build, many trips per
   release, holds the developer task loop: define the task, implement,
   build and test, integrate, and review, with defining the task and
   review marked as decisions a person makes. The right loop, labeled
   run and learn, one trip per release, runs through deliver,
   production, feedback, planning and design. A signpost at the
-  crossing marks the release decision, made by a person." 
+  crossing marks the release decision, made by a person. 
 tags: ["Software Delivery", "AI Agents", "Software Engineering", "Engineering Management", "Course"]
 categories: ["Software Engineering"]
 summary: >
