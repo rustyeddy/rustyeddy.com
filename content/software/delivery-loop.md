@@ -24,6 +24,8 @@ summary: >-
   and the developer task loop that runs inside it many times per
   release. AI agents do most of their work in the inner loop. People
   decide what goes in and whether what comes out is accepted.
+aliases:
+  - /software/agile-software-development/
 ---
 
 *Lesson 1 of a free course on delivering software with AI on the team.
