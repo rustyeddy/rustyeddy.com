@@ -55,7 +55,9 @@ matter even more than before, definitely not less:
   on their own.
 
 The rest of this course is a lesson per activity in the delivery loop. This
-lesson is the map.
+lesson is the map. For the same loop written out stage by stage, with the gate
+at each stage and who decides, see the companion article
+[The AI Software Development Life Cycle](/software/ai-software-development-life-cycle/).
 
 ## The infinity loop, with its left side opened up
 
