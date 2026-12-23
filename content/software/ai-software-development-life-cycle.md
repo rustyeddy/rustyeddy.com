@@ -1,64 +1,207 @@
 ---
-title: "The AI Software Development Life Cycle: What Agents Do and What People Decide"
+title: "The AI Software Development Life Cycle, Learned the Hard Way"
 seo_title: "AI Software Development Life Cycle: Stages, Gates and Who Decides"
 description: >-
-  The AI software development life cycle, stage by stage: what agents can do,
-  the gate at each stage, who decides, and a real orchestrator as the example.
+  How I went from one AI agent writing code to an orchestrator for the whole
+  software development life cycle, and the gates I learned to keep.
 date: 2026-12-23
 weight: 6
 tags: ["Software Delivery", "AI Agents", "SDLC", "Engineering Management", "agency"]
 categories: ["Software Engineering"]
 summary: >-
-  A stage-by-stage map of the software development life cycle when AI agents
-  do part of the work: what each stage produces, the gate it has to pass, who
-  makes the call, and how agency, an open-source orchestrator I'm building,
-  handles each one today.
+  The AI software development life cycle as I actually learned it: one agent
+  writing code, then a second agent reviewing it, then merging and cleanup
+  run by hand, and finally agency, an open-source orchestrator that keeps the
+  gates for me. With the stage-by-stage map I ended up with.
 ---
 
 *A companion to [Lesson 1: The Software Delivery Loop](/software/delivery-loop/).
-Lesson 1 is the map. This article goes one level down, stage by stage, and
-introduces the orchestrator I'll use as the worked example for the rest of the
-course.*
+Lesson 1 is the map. This is how I learned to draw it, and it introduces
+agency, the orchestrator I'll use for examples in the rest of the course.*
+
+I'm writing this while I'm still working it out. Some of what follows is
+settled practice from decades of shipping software that couldn't fail. Some
+of it I learned last month, the expensive way. I'll try to be clear about
+which is which.
 
 ## Key points
 
 - **The life cycle doesn't change when AI joins the team.** Intake, planning,
-  development, validation, review, merge, release and operations are all still
-  there. What changes is how fast work arrives at each gate.
-- **Every stage has a gate, and every gate has an owner.** Agents can do most of
-  the work between gates. Deciding that a gate is passed is a person's job or a
-  deterministic check's job, never the job of the agent that did the work.
+  development, validation, review, merge, release and operations are all
+  still there. What changes is how fast work arrives at each gate.
+- **Every stage has a gate, and every gate has an owner.** Agents can do most
+  of the work between gates. Deciding that a gate is passed is a person's job
+  or a deterministic check's job, never the job of the agent that did the
+  work.
 - **Evidence beats self-report.** An agent saying "tests pass" is a claim. A
   check run by something other than the agent, on the exact commit, is
   evidence.
-- **[agency](https://github.com/rustyeddy/agency) is my running example.** It's
-  an open-source Go orchestrator that takes a GitHub issue through planning,
-  development and review with agents doing the work and the gates kept. It is
-  early, and below I separate what works today from what is still design.
+- **I got here in four steps,** and each one fixed the problem the previous
+  one created: one agent, two agents, the whole loop by hand, then an
+  orchestrator.
 
 ## What "AI software development life cycle" means here
 
-The phrase gets used for two different things.
+The phrase gets used for two different things. One is the life cycle of an
+**AI or machine-learning system**: data, training, evaluation, deployment,
+drift. That's a real discipline, and this isn't it.
 
-One is the life cycle of an **AI or machine-learning system**: collecting data,
-training a model, evaluating it, deploying it and monitoring drift. That's a
-real discipline, but it isn't this article.
+The other is the ordinary **software development life cycle with AI agents
+on the team**: the stages your team already runs, with models drafting
+plans, writing code, running checks and reviewing changes. That's this
+article, written for whoever answers for what ships: tech leads, engineering
+managers and small-company CTOs.
 
-The other is the ordinary **software development life cycle with AI agents on
-the team**: the same stages your team already runs, with models drafting
-plans, writing code, running checks and reviewing changes. That's what this
-article covers, for the people accountable for what ships: tech leads,
-engineering managers and small-company CTOs.
+Most of what ranks for this phrase today is vendors describing their own
+tools. Useful, but they tend to skip the question a lead actually has to
+answer: *at each stage, who decides the work is good enough to move on, and
+on what evidence?* I skipped it too, at first.
 
-Most of what ranks for this topic today comes from vendors describing their own
-tools. They're useful for seeing what's possible. What they tend to skip is the
-question a lead actually has to answer: *at each stage, who decides the work is
-good enough to move on, and on what evidence?*
+## Step 1: One agent, writing code
 
-## The stages, the gates and who decides
+I started where most people start: give an agent a task, read what it wrote,
+move on to the next task. It works, and it works fast. That turned out to be
+the problem.
 
-Here is the life cycle as I run it, with AI in it. Each row is a stage. The
-gate is what must be true to leave it.
+By October 2026 my trading research engine, Trader, had about 79 Go
+packages, 172,000 lines of Go and 74 decision records. Agents had written
+much of it. Each change did what its task asked. Together they had produced
+two implementations of fixed-point money math, a well-designed data manager
+that other code quietly went around, and a broker interface abstract enough
+that I had trouble reasoning about it. An independent review called the
+architecture "more complex than its current operational maturity warrants,"
+which is the polite version.
+
+That wasn't the agents' fault. I had let them take over. An agent takes the
+shortest path to the task in front of it. Keeping the big picture was my
+job, and I had stopped doing it. In November I restarted Trader from a small
+design instead of refactoring 75,000 lines of tangle.
+[Lesson 1](/software/delivery-loop/#following-trader-through-both-loops)
+tells that story in full.
+
+**What I learned:** the bottleneck was never writing code. It was deciding
+what to build and noticing when it drifted.
+
+## Step 2: A second agent to check the first
+
+The obvious fix was review. If one model writes, a different model reviews:
+when Claude opens a pull request, GPT reviews it, and the other way round,
+with Copilot as an automated first pass on everything. Then I review and
+decide. Those rules are written up in
+[Pull Request Merge Best Practices for Human and AI Teams](/software/pull-request-merge-best-practices/).
+
+It helped. It also taught me the limits of review. In November an agent
+changed the title of an article on this site to claim the code ran "the same
+for backtests and live trading." The change was small, every check passed,
+and it was reviewed and merged. It was also wrong: Trader had no live
+trading at the time. Nothing in a build or a link check knows what a project
+actually does, and a quick review of a small, confident change passes almost
+anything. It came out the next day, when another rewrite of the same page
+had to be reconciled with it.
+
+**What I learned:** passing checks are evidence, not acceptance, and a
+reviewer only catches what it knows enough to look for. A second agent
+doesn't make the author's work right. It makes the author's work checked.
+
+## Step 3: The whole loop, by hand
+
+With coding and review sorted out, the rest of the loop was still me. So I
+wrote it down. In mid-December the first real commits to
+[agency](https://github.com/rustyeddy/agency) were skills, one per role: a
+Go coder, a reviewer, a merger and a runner to start a run. Each skill was an
+operating procedure an agent followed when I invoked it, and I invoked them
+in order: develop this issue, review that pull request, merge at the
+reviewed head, clean up the worktree.
+
+The procedures were careful. The merge skill, for example, refuses to merge
+unless the approval it relies on is still the reviewer's latest decision for
+the exact commit being merged. A later fix made the merge helper read every
+page of reviews before deciding that, so an approval the reviewer had since
+taken back couldn't slip through.
+
+But the thing holding the sequence together was me, remembering what came
+next. The commit log from that week includes messages like "commit it all"
+and "much changes," which is not what a well-governed process writes about
+itself.
+
+**What I learned:** written procedures are a big step up from habits. They
+still need something other than a tired person to run them in order and to
+refuse to skip a step.
+
+## Step 4: agency, an orchestrator that keeps the gates
+
+On December 19 agency became a Go program. The design principle is simple:
+**the controller is deterministic, and models make bounded judgments inside
+it.** The controller decides what state an issue is in, which role runs
+next, what that role may read and write, and whether its result is backed by
+evidence. No model authorizes a merge or a release.
+
+Roles are logical, not necessarily separate agents: planner, developer,
+validator, reviewer, documentor and merger. Each can use a different model or
+provider, chosen for correctness first, then cost, then speed. Correctness is
+a gate, not a weight: a model that can't pass a stage's exit criteria isn't a
+candidate however cheap it is. Every run records which model did what, how
+many tokens it used, what it cost and how long it took, so "which model is
+best for review" becomes a measurement instead of an opinion.
+
+Here's what works as of
+[`228ab69`](https://github.com/rustyeddy/agency/commit/228ab6969cf0c8c0e3c150011dd6a07aa42a92ac)
+(December 22, 2026). It's moving fast, so check the
+[repository](https://github.com/rustyeddy/agency) for the current state.
+
+- **Plan.** Reads a GitHub issue and the repository at a pinned commit and
+  returns a scope, acceptance checks, risks and steps. It writes nothing,
+  posts nothing and runs none of the repository's code, and each run is
+  capped at 30 model calls, 600,000 tokens and $2. A person decides what to
+  do with the plan.
+- **Develop.** Works in a new worktree beside your checkout, which is never
+  touched. A planner picks at most 32 paths the agent may write, and agency
+  rejects anything outside them. The repository's own checks run before and
+  after the change, run by the launcher rather than the model, in a
+  container with no network unless you've marked the repository as trusted.
+  Develop never commits, pushes or opens a pull request.
+- **Review.** Reviews a pull request at one pinned commit and returns
+  `BLOCKED`, `INCOMPLETE` or `NO BLOCKERS`. A review that couldn't read its
+  evidence can't say "no blockers": a failed or cut-off read downgrades it to
+  `INCOMPLETE`. The review rules come from the base branch, so a pull request
+  can't rewrite the rules it's judged by.
+- **Publish, merge and clean up.** Each previews first and acts only on what
+  was previewed: publishing needs the digest of the exact candidate, merging
+  is pinned to a commit, and cleanup refuses inputs that changed since the
+  preview.
+
+The project's own history is the best argument for the gates. The first
+slice of the Go development step does one modest thing: create a worktree
+for an approved plan. Its pull request went through five rounds of review
+fixes in a single day. At one point a round added a rollback
+that deleted the new worktree if checkout failed. The next round took it
+out again, because after a failure the program can't prove it owns that
+directory, and deleting what you can't prove you own is how you lose
+someone's work. The final version deletes nothing and reports what it left
+behind. The reviews took longer than the code, which is roughly the point.
+
+### What isn't built yet
+
+- **The state machine is a design, not code.** Today each step keeps its own
+  checkpoints. One durable state machine across the whole life cycle is
+  proposed in the repository's docs.
+- **The move to Go is in progress.** The rest of the launcher follows one
+  command at a time, each removed only after its Go version has worked on
+  real issues.
+- **Model routing has gaps.** The plan runs Claude-model work through the
+  Claude Code subscription and OpenAI-model work through Codex, each with a
+  pay-per-token fallback. Not every step follows that yet.
+- **Release and operations aren't automated,** on purpose. A merged pull
+  request doesn't imply a release.
+
+That's why agency is a running example for this course rather than something
+I'd ask you to adopt. You get to watch each gate get built, and occasionally
+watch me find out why it was needed.
+
+## Where I landed: the stages, the gates and who decides
+
+Here is the life cycle as I run it now. Each row is a stage, and the gate is
+what must be true to leave it.
 
 | Stage | What agents can do | Gate to leave the stage | Who decides |
 |---|---|---|---|
@@ -72,200 +215,70 @@ gate is what must be true to leave it.
 | Release | Draft release notes; build and verify artifacts | The release decision | A person |
 | Operations and feedback | Triage alerts and reports into new issues | A new issue re-enters intake | A person |
 
-Two patterns stand out in that table.
-
-First, **agents do their best work inside a stage, between gates.** Drafting a
-plan, writing code, running the fix loop and reading a diff are all things
-models do well and fast.
-
-Second, **the gates are where a small team keeps control.** Several of them are
-better handled by deterministic automation than by any model: CI, branch
-protection, pinned commits and digests. The rest are judgment calls, and those
-belong to a person who will answer for the result.
-
-Lesson 1 makes the same point with two loops. This table is the same idea
-written out per stage, so you can check your own process against it.
-
-## Why an orchestrator at all
-
-You can run this life cycle by hand: open an agent session, paste the issue,
-review what comes back, run the checks yourself, open the pull request. Most
-teams start there, and it's the right place to start.
-
-It stops scaling for three reasons:
-
-1. **Gates get skipped under speed.** When an agent produces a change every few
-   minutes, "I'll check it properly later" becomes the process.
-2. **Nobody can say what anything cost.** Which model did which step, how many
-   tokens, how many retries, and did the result hold up?
-3. **The agent's own report becomes the evidence.** "All tests pass" in a chat
-   window is not the same as a check that ran on the commit you're merging.
-
-An orchestrator fixes this by taking the control flow away from the agents.
-The design principle I'm building agency around is simple: **the controller is
-deterministic, and models make bounded judgments inside it.** The controller
-decides what state an issue is in, which role runs next, what that role may
-read and write, and whether its result is backed by evidence. No model
-authorizes a merge or a release.
-
-Roles are logical, not necessarily separate agents: Planner, Developer,
-Validator, Reviewer, Documentor and Merger. Each role can use a different model
-or provider, chosen in this order: **correctness first, then cost, then
-speed.** Correctness is a gate, not a weight. A model that can't pass a stage's
-exit criteria isn't a candidate, however cheap it is.
-
-## Following one issue through agency today
-
-This section describes agency at commit
-[`228ab69`](https://github.com/rustyeddy/agency/commit/228ab6969cf0c8c0e3c150011dd6a07aa42a92ac)
-(December 22, 2026). It is moving fast, so check the
-[repository](https://github.com/rustyeddy/agency) for the current state.
-
-agency has two parts. The `agency` command, written in Go, is a workflow
-engine: it runs a team of agents described in a JSON file, with limits on
-model calls, tokens and cost, and journals every step. The SDLC launcher is a
-set of scripts that start development, review, merge and cleanup runs for
-GitHub issues and pull requests. The launcher is being ported into the Go
-command one step at a time.
-
-### Planning: read-only, with a budget
-
-The plan workflow reads a GitHub issue and the repository at a pinned base
-commit, and returns a scope, acceptance checks, risks and steps:
-
-```sh
-agency run --runtime model --journal ~/agency-journal \
-  --config workflows/sdlc/workflow.json \
-  --workflow plan --repo ~/src/project --issue 12
-```
-
-It is read-only by construction. It writes no file, posts nothing to GitHub and
-runs none of the repository's code. Its tools read git objects at full commit
-SHAs, never the working tree, so uncommitted edits can't leak in. The shared
-workflow caps each run at 30 model calls, 600,000 tokens, 40 tool calls and $2.
-The result goes to the terminal and the journal, and **a person decides what
-to do with it.** That's the planning gate.
-
-### Development: isolated, checked by something other than the agent
-
-Development creates a new worktree beside your checkout, on a new branch from
-the verified base commit. Your own checkout is never switched or edited.
-
-Before the agent changes anything, a planner picks which files it may read and
-at most 32 paths it may write. agency rejects any write outside that scope.
-
-The repository's own checks run twice: on the base before any change, and on
-the candidate after. **The launcher runs them, not the model**, and records the
-command, exit code and log for each. If a check changes tracked files or leaves
-stray files behind, the run stops. Checks run in a container with no network,
-or on your machine only if you've marked that repository as trusted.
-
-Development never commits, pushes or opens a pull request. That's a separate
-step.
-
-### Review: a verdict tied to evidence
-
-The review workflow reviews a pull request at one pinned head commit and
-returns findings and one of three verdicts: `BLOCKED`, `INCOMPLETE` or
-`NO BLOCKERS`.
-
-The detail I care most about: **a review that couldn't read its evidence can't
-say "no blockers."** If a read of the diff fails or is cut off, the verdict is
-downgraded to `INCOMPLETE`. A missing file or a pull request with no CI is an
-answer, and it counts as a successful read. A tool that failed is not.
-
-The repository's rules for the review are read from the base branch, not from
-the pull request, so a pull request can't change the rules it's reviewed under.
-
-### Publish, merge and clean up: gated writes
-
-Publishing commits the tested diff and opens a draft pull request, but only
-when you pass the digest of the exact candidate you previewed. Merging goes
-through a helper pinned to a commit SHA, and it stops if the reviewer's approval
-no longer applies to the current head. Cleanup previews what it would remove
-and refuses inputs that changed since the preview.
-
-Each of those is the same pattern: **preview, pin, then act only on what was
-previewed.**
-
-### What isn't built yet
-
-An honest list, as of the commit above:
-
-- **The state machine is a design, not code.** The scripts each keep their own
-  checkpoints today. A single durable state machine across the whole life cycle
-  is proposed in the repository's docs.
-- **The Go port is in progress.** The first slice of development in Go (an
-  approved-plan record and worktree start) merged on December 22. The rest of
-  the launcher follows one command at a time.
-- **Model routing has gaps.** The design runs Claude-model work through the
-  Claude Code subscription with an API fallback, and OpenAI-model work through
-  Codex with an API fallback. The launcher doesn't fully follow that yet.
-- **Release and operations aren't automated.** By design, a merged pull request
-  doesn't imply a release, and operations feed back as new issues.
-
-That's why it's a good example for this course rather than a product to adopt:
-you can watch each stage get built, see where the gates sit and why, and see
-what breaks.
+Agents do their best work inside a stage, between gates. The gates are where
+a small team keeps control, and several of them are better handled by
+deterministic automation than by any model: CI, branch protection, pinned
+commits and digests. The rest are judgment calls, and they belong to someone
+who will answer for the result.
 
 ## How this compares to AWS's AI-DLC
 
-The most visible branded version of this idea is AWS's
+The best-known branded version of this idea is AWS's
 [AI-Driven Development Life Cycle](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
 (AI-DLC), published in July 2025. It reorganizes the life cycle into three
 phases (Inception, Construction and Operations), replaces sprints with short
 cycles it calls bolts, and has the whole team validate the AI's proposals
 together in sessions it calls mob elaboration and mob construction.
 
-Where we agree: AI should be a collaborator inside the process, not an
-autocomplete bolted onto it, and people make the critical decisions.
-
-Where a small team should be careful: in AI-DLC as AWS describes it, the main
-check on the AI is the team validating its proposals together, in real time. That works when the whole team can
-gather around every unit of work. A two-to-five-person team can't do that for
-every change. It needs gates that hold when nobody is watching: checks the
-agent can't run for itself, commits pinned before review, and writes that only
-happen on a previewed digest. People then spend their attention on the
-decisions that need judgment.
+We agree on the main thing: AI belongs inside the process, not bolted onto
+it, and people make the critical decisions. The difference is how the checks
+happen. In AI-DLC as AWS describes it, the main check on the AI is the team
+validating its proposals together, in real time. A two-to-five-person team
+can't gather around every change. It needs gates that hold when nobody is
+watching: checks the agent can't run for itself, commits pinned before
+review, and writes that only happen on a previewed digest. People then spend
+their attention on the decisions that need judgment. I learned that one in
+step 3.
 
 ## Why this matters
 
-Your team's throughput at the gates sets your delivery speed, not the agents'
-speed between them. If planning approval, review and release decisions are
-slow or unclear, faster agents only make the queue in front of them longer.
+Your delivery speed is set by how fast work gets through the gates, not by
+how fast agents work between them. If planning approval, review and release
+decisions are slow or unclear, faster agents only make the queue in front of
+them longer.
 
-Writing the gates down, per stage, with an owner for each, is the cheapest
-improvement most teams can make. Automating them with an orchestrator comes
-later, once you know which gates you actually use.
+Writing the gates down, stage by stage, with an owner for each, is the
+cheapest improvement most teams can make. Automating them comes later, once
+you know which gates you actually use.
 
 ## Common pitfalls
 
 ### Letting the agent's report stand in for evidence
 
-"I ran the tests and they pass" from the agent that wrote the change is not a
-gate. Have something else run the checks, on the exact commit, and keep the
-log.
+"I ran the tests and they pass," from the agent that wrote the change, is
+not a gate. Have something else run the checks, on the exact commit, and keep
+the log.
 
 ### Giving the coding agent the keys
 
 An agent that can push, approve and merge can skip every gate in the table
-without anyone noticing. Give it a worktree and a write scope. Keep publishing
-and merging as separate steps it can't take by itself.
+without anyone noticing. Give it a worktree and a write scope. Keep
+publishing and merging as separate steps it can't take by itself.
 
 ### Reviewing a moving target
 
-A review of a pull request whose head has moved since the review is a review of
-something else. Pin the commit before reviewing, and treat any push after
+A review of a pull request whose head has moved since the review is a review
+of something else. Pin the commit before reviewing, and treat any push after
 approval as a new review.
 
 ### Automating the gates before you know them
 
 An orchestrator encodes your process. If the process is unclear, you'll
-automate the confusion. Run the stages by hand with the table above first,
+automate the confusion. Run the stages by hand first, as I did in step 3,
 then automate the gates you trust.
 
 ## Next
 
-[Lesson 1: The Software Delivery Loop](/software/delivery-loop/) is the map this
-article fills in. Later lessons use agency for their examples as it develops.
-New lessons arrive by [email](/newsletter/).
+[Lesson 1: The Software Delivery Loop](/software/delivery-loop/) is the map
+this article fills in. Later lessons use agency for their examples as it
+grows, mistakes included. New lessons arrive by [email](/newsletter/).
