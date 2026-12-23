@@ -149,4 +149,5 @@ and [Money in Go: Fixed-Point Types for Financial Software](/software/numeric-ty
 Its release process is the example in
 [Software Release Process: A Checklist for Small Teams](/software/release-process/).
 Use this page as the case study and those articles for the focused design
-lessons.
+lessons. How Trader's agent-written sprawl led to a gated process is told in
+[The AI Software Development Life Cycle, Learned the Hard Way](/software/ai-software-development-life-cycle/).

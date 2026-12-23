@@ -292,3 +292,5 @@ implementation and release.
   puts a review gate on the board.
 - Next: [Software Release Process](/software/release-process/) explains how
   reviewed and tested changes become a shipped artifact.
+- See also: [the AI software development life cycle](/software/ai-software-development-life-cycle/)
+  maps review against every other stage's gate and who decides it.

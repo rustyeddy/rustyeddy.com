@@ -1,9 +1,9 @@
 ---
 title: "The AI Software Development Life Cycle, Learned the Hard Way"
-seo_title: "AI Software Development Life Cycle: Stages, Gates and Who Decides"
+seo_title: "AI Software Development Life Cycle: A Real Example"
 description: >-
-  How I went from one AI agent writing code to an orchestrator for the whole
-  software development life cycle, and the gates I learned to keep.
+  A real AI software development life cycle example: how I went from one
+  coding agent to an orchestrator, and the gate each SDLC stage needs.
 date: 2026-12-23
 weight: 6
 tags: ["Software Delivery", "AI Agents", "SDLC", "Engineering Management", "agency"]
@@ -19,10 +19,17 @@ summary: >-
 Lesson 1 is the map. This is how I learned to draw it, and it introduces
 agency, the orchestrator I'll use for examples in the rest of the course.*
 
-I'm writing this while I'm still working it out. Some of what follows is
-settled practice from decades of shipping software that couldn't fail. Some
-of it I learned last month, the expensive way. I'll try to be clear about
-which is which.
+This is a real AI software development life cycle example: my own path from
+one coding agent to an orchestrator that runs the whole SDLC. I'm writing it
+while I'm still working it out. Some of what follows is settled practice from
+decades of shipping software that couldn't fail. Some of it I learned last
+month, the expensive way. I'll try to be clear about which is which.
+
+**What is the AI software development life cycle?** It's the ordinary
+software development life cycle (SDLC), from intake and planning through
+review, release and operations, with AI agents doing much of the work inside
+each stage. The stages don't change. What changes is how fast work reaches
+each gate between them, and who, or what, decides it may pass.
 
 ## Key points
 
@@ -47,9 +54,9 @@ The phrase gets used for two different things. One is the life cycle of an
 drift. That's a real discipline, and this isn't it.
 
 The other is the ordinary **software development life cycle with AI agents
-on the team**: the stages your team already runs, with models drafting
-plans, writing code, running checks and reviewing changes. That's this
-article, written for whoever answers for what ships: tech leads, engineering
+on the team**, sometimes called the AI SDLC or the agentic SDLC: the stages
+your team already runs, with models drafting plans, writing code, running
+checks and reviewing changes. That's this article, written for whoever answers for what ships: tech leads, engineering
 managers and small-company CTOs.
 
 Most of what ranks for this phrase today is vendors describing their own
@@ -198,9 +205,9 @@ That's why agency is a running example for this course rather than something
 I'd ask you to adopt. You get to watch each gate get built, and occasionally
 watch me find out why it was needed.
 
-## Where I landed: the stages, the gates and who decides
+## The AI SDLC stage by stage: gates and who decides
 
-Here is the life cycle as I run it now. Each row is a stage, and the gate is
+Here is the AI software development life cycle as I run it now. Each row is a stage, and the gate is
 what must be true to leave it.
 
 | Stage | What agents can do | Gate to leave the stage | Who decides |
