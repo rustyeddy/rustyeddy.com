@@ -152,7 +152,8 @@ it on a second one (more on that below).
 
 [Trader](/projects/trader/), the Go engine for testing trading strategy
 ideas that runs through this course, started as an FX-only system. When we
-decided to add stocks and ETFs, the planning issue (#294) asked for the
+decided to add stocks and ETFs in September 2026, before the restart
+described in Lesson 1, the planning issue (#294) asked for the
 scope to be settled before any data-provider code was written. The answer is a decision
 record, ADR-047, and it's a good example of what a planning output looks
 like when nobody is in a hurry to look decisive. Facts here are as of
@@ -191,7 +192,7 @@ The check came back in a follow-up issue (#298, recorded as ADR-048): around AAP
 would show. Split-adjusted. Dividends were not checked, and the record said
 that too: "not claimed either way."
 
-That sentence earned its keep later. When the Stooq data was compared with a
+That sentence earned its keep a month later. When the Stooq data was compared with a
 second provider (ADR-073), stocks that pay dividends came out lower in the
 past by roughly the dividends paid since. SPY's close on November 1, 2018
 was 271.60 at the second provider and 246.675 in the Stooq files. Daily
