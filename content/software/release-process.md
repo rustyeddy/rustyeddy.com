@@ -261,6 +261,9 @@ works the way it does, nobody can safely change it.
 - [Writing Agent Instructions for a New Software Project](/software/writing-agent-instructions/)
   covers telling agents how your project works, including how to run its
   gate.
+- [The AI software development life cycle](/software/ai-software-development-life-cycle/)
+  puts the release decision in context with every other gate, from intake to
+  operations.
 
 A release is not a special event at the end of a project. It's the last
 step in a continuous loop: define the behavior, implement it, review it,

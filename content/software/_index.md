@@ -22,7 +22,9 @@ path from user goals through release.
 **New: a free course.** It walks the whole delivery loop, one lesson per
 step, with a download for each. Start with
 [Lesson 1: The Software Delivery Loop](/software/delivery-loop/). New lessons
-arrive by [email](/newsletter/).
+arrive by [email](/newsletter/). Its companion,
+[The AI Software Development Life Cycle](/software/ai-software-development-life-cycle/),
+lists each stage's gate and who decides it.
 
 ## Why this matters
 

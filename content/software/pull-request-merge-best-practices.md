@@ -482,3 +482,5 @@ the status check timeout, then fail.
 - See also: [Version Control Practices for Teams Working with AI
   Agents](/software/version-control-systems/) for branching and one writer per
   branch.
+- See also: [the AI software development life cycle](/software/ai-software-development-life-cycle/)
+  for where the merge gate sits among the other stages, and who decides each.
