@@ -111,7 +111,7 @@ Use this before updating, republishing, or promoting an article.
 ### Graphics
 
 - [ ] New articles and course lessons should have a cover image (a strong suggestion, not a hard rule) (`image:` plus `image_alt:` in front matter; originals in `assets/img/`, around 2400px wide, under 1 MB). Existing articles are not retrofitted in bulk. When one starts getting real traffic in Search Console, that's the prompt to consider whether a cover or a diagram or two would help readers.
-- [ ] Cover images may be AI-generated illustrations. Check every label against the text before publishing: generators misspell, duplicate and drop labels, and reverse arrows. If labels can't be made right, use an illustration without them.
+- [ ] Cover images may be AI-generated illustrations. Use the prompt and reference image in `knowledge/image-style.md` so they match. Check every label against the text before publishing: generators misspell, duplicate and drop labels, and reverse arrows. If labels can't be made right, use an illustration without them.
 - [ ] Technical diagrams that carry meaning (flows, boundaries, sequences) are drawn as code (Graphviz `.dot` in `diagrams/`, or hand-written SVG), so they stay accurate and editable. Don't rely on an AI image for a diagram the text depends on.
 - [ ] Add an inline diagram only where structure matters and words alone would be harder to follow. Don't add one just to break up text.
 - [ ] Every image has alt text that says what it shows, including the labels a reader would need.

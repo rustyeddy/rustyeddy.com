@@ -1,0 +1,49 @@
+// Original diagram for rustyeddy.com: one change moving through agency.
+// Blue: a person decides. Green: an automatic check. Gray: a model works.
+digraph agency {
+  rankdir=TB;
+  // Cap intrinsic width at 624 CSS pixels for the article column.
+  size="6.5,8";
+  bgcolor="transparent";
+  pad=0.12;
+  nodesep=0.45;
+  ranksep=0.3;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15,
+        color="#555555", fillcolor="#f4f4f4", margin="0.18,0.10"];
+  edge [fontname="Helvetica", fontsize=12, color="#555555"];
+
+  plan     [label="Plan\na model proposes scope, checks and steps"];
+  approve  [label="A person approves the plan", fillcolor="#e3eefb", color="#2b6cb0"];
+
+  subgraph cluster_develop {
+    label="Develop, in its own worktree";
+    labeljust=l;
+    fontname="Helvetica";
+    fontsize=14;
+    style="rounded,dashed";
+    color="#888888";
+    margin=14;
+    { rank=same;
+      write  [label="One model\nwrites the code"];
+      check  [label="agency runs the\nrepository's checks", fillcolor="#e6f4ea", color="#2f855a"];
+      second [label="A different model\nreviews the result"];
+    }
+    write -> check -> second;
+    fix [label="Problems found: fix and repeat, two rounds at most",
+         fontsize=13, style="rounded,filled,dashed"];
+    check -> fix [style=invis];
+    second:s -> fix:e [style=dashed, constraint=false];
+    fix:w -> write:s [style=dashed, constraint=false];
+  }
+
+  publish  [label="A person says publish", fillcolor="#e3eefb", color="#2b6cb0"];
+  pr       [label="Draft pull request\na model reviews one pinned commit"];
+  merge    [label="A person merges that exact commit", fillcolor="#e3eefb", color="#2b6cb0"];
+  clean    [label="Clean up\nremove the leftover worktree and branch"];
+
+  plan -> approve;
+  approve -> check [lhead=cluster_develop, minlen=2];
+  fix -> publish [ltail=cluster_develop, minlen=2];
+  publish -> pr -> merge -> clean;
+  compound=true;
+}
