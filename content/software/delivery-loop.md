@@ -55,8 +55,8 @@ matter even more than before, definitely not less:
   on their own.
 
 The rest of this course is a lesson per activity in the delivery loop. This
-lesson is the map. For the same loop written out stage by stage, with the gate
-at each stage and who decides, see the companion article
+lesson is the map. For the path a single change takes, stage by stage, with
+the gate at each stage and who decides, see the companion article
 [The AI Software Development Life Cycle](/software/ai-software-development-life-cycle/).
 
 ## The infinity loop, with its left side opened up
@@ -197,8 +197,14 @@ the program does what it needs to do.
 
 ## Following Trader through both loops
 
-Trader, my Go framework for FX strategy research, is the running example in
-this course. Here is one real trip around its delivery loop. Facts are as of
+[Trader](/projects/trader/), my Go framework for FX strategy research, is the
+primary example in this course. Alongside it I'll use
+[agency](https://github.com/rustyeddy/agency), my open-source orchestrator, to
+show what I'm learning about managing a team of AI agents.
+[RedEye](/projects/redeye/) and [OttO](/projects/otto/) may turn up from time
+to time.
+
+Here is one real trip around Trader's delivery loop. Facts are as of
 `trader@0090b0b` (December 2026); Trader is mid-rebuild, so details will
 move.
 
@@ -304,6 +310,10 @@ project of significant size and complexity, what matters is staying on
 top of the architecture and direction while everything moves at high
 speed.
 
+How I got from one agent writing code to a process with a check at
+every stage is its own story, mistakes included:
+[The AI Software Development Life Cycle, Learned the Hard Way](/software/ai-software-development-life-cycle/).
+
 ## Why this matters
 
 When agents make the task loop fast, the delivery loop doesn't speed up to
@@ -317,11 +327,12 @@ the inner loop are made by someone who can be held to them.
 
 ## Common pitfalls
 
-### Treating the loop as gates
+### Treating the loop as a waterfall
 
-"We'll do security after design is done" turns a loop into a
-waterfall, and the problems arrive late and become expensive. Every
-activity can come back around.
+"We'll do security after design is done" turns a loop into a one-way
+trip, and the problems arrive late and become expensive. Checking each
+change before it moves on is fine; every activity can still come back
+around.
 
 ### Letting the author accept its own work
 
