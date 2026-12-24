@@ -487,3 +487,18 @@ time {
 .nl-step-body h2 { margin: 2.25rem 0 0.75rem; font-size: 1.4rem; color: var(--re-text); }
 .nl-step-body ul, .nl-step-body ol { padding-left: 1.25rem; margin-bottom: 1rem; }
 .nl-step-body li { margin-bottom: 0.5rem; }
+
+/* Software section sidebar: course lessons and supporting articles. */
+.software-sidebar-course {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+}
+
+.software-sidebar-articles {
+    font-size: 0.75rem;
+    line-height: 1.3;
+}
+
+.software-sidebar-articles li {
+    margin-bottom: 0.4rem !important;
+}
