@@ -7,6 +7,9 @@ description: "Git branches, commits, pull requests and tags for teams where AI a
 tags: ["Git", "Version Control", "Software Engineering", "Pull Requests", "AI Agents"]
 categories: ["Software Engineering"]
 summary: "A practical guide to Git history, branches, pull requests, and tags as the permanent record of a software project, and the extra discipline a team needs when AI agents commit too."
+aliases:
+  - /software/commit-code-make-history/
+  - /software/vcs-tracking-progress/
 ---
 
 ## Key points
