@@ -71,7 +71,14 @@ large cleanup this fall: pages merged, retitled and removed, with redirects
 added for the old addresses. Every build passed. Every link check passed.
 Then I looked at the analytics for mid-November to early December, and the
 most-viewed page on the whole site was the 404 page. It edged out the
-homepage. I'm still tracking down which links send people there.
+homepage.
+
+When I finally dug in, seven pages deleted or merged over the past two years
+had never been given a redirect at all. Those are fixed now. A good share of
+the rest look like bots asking for pages that never existed, which no
+redirect will fix, so I'm not expecting that number to drop to zero.
+[Lesson 7](/software/ai-bug-triage/) picks up what the number turned out to
+mean.
 
 Nothing in the pipeline was wrong, exactly. The pipeline checked what I
 told it to check. Nobody, me included, had checked what a reader arriving
