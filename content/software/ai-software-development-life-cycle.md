@@ -8,6 +8,13 @@ date: 2026-12-23
 weight: 6
 tags: ["Software Delivery", "AI Agents", "SDLC", "Engineering Management", "agency"]
 categories: ["Software Engineering"]
+image: "/img/ai-sdlc-four-steps.jpeg"
+image_alt: >-
+  Watercolor cartoon of four scenes along a winding path. A robot builds
+  something at a workbench. A second robot inspects a part through a
+  magnifying glass. A frazzled person runs with a clipboard, dropping
+  papers. The same person stands calmly in front of a closed garden gate
+  while robots work behind it.
 summary: >-
   The AI software development life cycle as I actually learned it: one agent
   writing code, then a second agent reviewing it, then merging and cleanup
@@ -167,6 +174,11 @@ model that can't pass a stage's exit criteria isn't a candidate
 however cheap it is. Every run records which model did what, how many
 tokens it used, what it cost and how long it took, so "which model is
 best for review" becomes a measurement instead of an opinion.
+
+Here's one change moving through agency. Blue is a person deciding, green is
+an automatic check and gray is work that a model or a script does.
+
+![One change moving through agency. A model proposes a plan and a person approves it. In the Develop step, one model writes the code, agency runs the repository's checks, and a different model reviews the result, with at most two rounds of fixes. A person says publish, a model reviews the draft pull request at one pinned commit, a person merges that exact commit, and cleanup removes the leftover worktree and branch.](/diagrams/agency-gates.svg)
 
 Here's what works as of
 [`cc5f985`](https://github.com/rustyeddy/agency/commit/cc5f98550af28679e6bb8e77b9e0121678df03e7)
