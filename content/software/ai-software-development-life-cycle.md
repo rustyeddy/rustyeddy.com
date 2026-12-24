@@ -36,7 +36,7 @@ through review, release and operations, with AI agents doing much of
 the work inside each stage. The stages don't change. What changes is
 how fast work gets done, how much more emphasis goes on reviewing the
 work and managing the process, and how much detail a human (me) has to put
-into the written process. So does accurately documenting each gate (as
+into the written process. It also means accurately documenting each gate (as
 the AIs like to call them) between each phase, and who, or what,
 decides when changes may pass.
 
