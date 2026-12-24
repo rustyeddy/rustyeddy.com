@@ -41,7 +41,7 @@
    ============================================================ */
 body {
   font-family: var(--re-font-body);
-  font-size: 1.2rem;
+  font-size: 1rem; /* 16px at browser defaults; scales with the reader's setting */
   line-height: var(--re-line-height);
   color: var(--re-text);
   -webkit-font-smoothing: antialiased;
@@ -401,10 +401,6 @@ time {
    14. RESPONSIVE ADJUSTMENTS
    ============================================================ */
 @media (max-width: 768px) {
-  body {
-    font-size: 16px;
-  }
-
   h1 { font-size: 1.6rem; }
   h2 { font-size: 1.25rem; }
 
@@ -489,7 +485,7 @@ time {
 .nl-step-body li { margin-bottom: 0.5rem; }
 
 /* Software section sidebar: course lessons.
-   Sized in rem (not inherited from the 1.2rem body) so titles wrap less. */
+   Sized in rem, smaller than the body, so titles wrap less. */
 .software-sidebar {
   font-size: 0.86rem;
   line-height: 1.35;
