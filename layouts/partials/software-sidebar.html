@@ -1,0 +1,41 @@
+{{- /* Left sidebar for /software/ pages: the course lessons, then the supporting articles. Lesson list comes from data/course.yml. */ -}}
+{{- $lessons := hugo.Data.course.lessons -}}
+{{- $lessonLinks := slice -}}
+<nav class="software-sidebar small" aria-labelledby="software-sidebar-course">
+  <h2 id="software-sidebar-course" class="h6 text-uppercase text-muted mb-3">Free course: delivering software with AI</h2>
+  <ol class="list-unstyled mb-0">
+    {{- range $lessons }}
+    {{- $target := site.GetPage .page }}
+    {{- $isCurrent := and $target (eq $target.RelPermalink $.RelPermalink) }}
+    {{- with $target }}{{ $lessonLinks = $lessonLinks | append .RelPermalink }}{{ end }}
+    <li class="mb-2">
+      {{- if and $target (not $isCurrent) }}
+      <a href="{{ $target.RelPermalink }}">{{ .title }}</a>
+      {{- else if $isCurrent }}
+      <span class="font-weight-bold">{{ .title }}</span>
+      {{- else }}
+      <span class="text-muted">{{ .title }} <span class="small">(coming soon)</span></span>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+
+  {{- $support := where site.RegularPages "Section" "software" }}
+  {{- $support = where $support "Params.noindex" "ne" true }}
+  {{- $support = where $support "RelPermalink" "not in" $lessonLinks }}
+  {{- with $support }}
+  <hr class="my-4">
+  <h2 class="h6 text-uppercase text-muted mb-3">Supporting articles</h2>
+  <ul class="list-unstyled mb-0">
+    {{- range .ByTitle }}
+    <li class="mb-2">
+      {{- if eq .RelPermalink $.RelPermalink }}
+      <span class="font-weight-bold">{{ .Title }}</span>
+      {{- else }}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</nav>

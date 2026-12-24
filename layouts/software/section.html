@@ -1,9 +1,11 @@
 {{ define "main" }}
 <div class="container">
 
-    <div class="row">
-	<div class="col"></div>
-	<div class="col-lg-8">
+    <div class="row mt-4">
+	<aside class="col-lg-3 pl-4 pr-4 mb-5">
+	    {{- partial "software-sidebar.html" . -}}
+	</aside>
+	<div class="col-lg-7 pl-4 pr-4">
 	    {{ with .Params.image }}
 	    {{ $imageAlt := $.Params.image_alt | default $.Params.imageAlt | default (printf "Cover image for %s" $.Title) }}
 	    {{ partial "responsive-image.html" (dict "src" . "alt" $imageAlt "class" "img-fluid mb-4" "sizes" "(min-width: 1200px) 760px, (min-width: 992px) 640px, 100vw" "eager" true) }}

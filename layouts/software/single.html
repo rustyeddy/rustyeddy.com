@@ -14,8 +14,10 @@
 <div class="container">
 
     <div class="row mt-4">
-	<div class="col"></div>
-	<div class="col-lg-8 pl-4 pr-4">
+	<aside class="col-lg-3 pl-4 pr-4 mb-5">
+	    {{- partial "software-sidebar.html" . -}}
+	</aside>
+	<div class="col-lg-7 pl-4 pr-4">
 	    <article class="article">
 		{{ .Content }}
 	    </article>
