@@ -4,6 +4,8 @@ date: 2026-05-30
 description: >
   Major software and IoT projects, including edge runtimes, camera systems,
   trading tools, and the website infrastructure behind rustyeddy.com.
+aliases:
+  - /projects/this-website/
 ---
 
 This section is for readers who want to see the ideas from the articles applied
