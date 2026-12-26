@@ -290,7 +290,7 @@ Two habits make it easier:
    moves, it moves in a commit or an issue with a reason, not in a chat
    thread that only two people remember. (See: this course, three times.)
 
-![Trader's first-release scope: daily price bars ship. The intraday trading calendar waits until intraday data arrives.](/diagrams/trader-first-release-scope.webp)
+{{< inline-image src="/diagrams/trader-first-release-scope.webp" alt="Trader's first-release scope: daily price bars ship. The intraday trading calendar waits until intraday data arrives." width="720" height="480" >}}
 
 Agents make the second habit more important. An agent asked to "add support
 for X" may add it without checking whether X is in scope. Put the scope
