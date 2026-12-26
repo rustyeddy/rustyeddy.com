@@ -1,9 +1,10 @@
 ---
 title: "agency: An AI Coding Agent Orchestrator in Go"
+seo_title: "AI Coding Agent Orchestrator with Human Approval Gates"
 date: 2026-12-26
 description: >-
-  agency is an open-source Go orchestrator that takes an approved plan for a
-  GitHub issue to a reviewed pull request, with a person at every gate.
+  agency is an open-source AI coding agent orchestrator in Go. It takes an
+  approved plan to a reviewed pull request, with human approval at each gate.
 github: https://github.com/rustyeddy/agency
 project_status: Active
 tags: ["Go", "AI Agents", "SDLC", "Software Delivery", "agency"]
@@ -65,7 +66,7 @@ those gates explicit and boring, so the speed doesn't come from skipping them.
 If you lead a team that's adding agents to its workflow, the design choices
 below are the part worth borrowing, whether or not you ever run the code.
 
-## How a Change Flows
+## How a Change Flows Through the Approval Gates
 
 Blue is a person deciding, green is an automatic check, and gray is work a
 model or a script does.
