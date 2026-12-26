@@ -19,6 +19,8 @@ The voice should be:
 - Delivery-aware: say what a decision means for schedule, risk, quality, or team process, not only for the code.
 - Plainspoken: avoid marketing phrasing, vague claims, and generic introductions.
 - Dry and light-hearted: subtle humor and the occasional sarcastic aside, mostly understatement and deadpan (for example, "nobody demos a pager going off at 3 a.m."). Keep it to a line here and there, and never at the expense of a fact. No setups and punchlines, no puns, no exclamation points, no smirking at the reader. "Key points" boxes, checklists and pitfall headings stay straight. The test: if a line would still make sense said with a straight face in a design review, it's the right register.
+- Personable, not a lecture: write the way you'd explain it to a colleague over coffee, not from a podium. Lead with what happened on a real project and what we decided, then the principle. Use "I" and "we" for Rusty's own experience. Go easy on "you should," "always" and "never"; a reader who sees the reasoning doesn't need to be told. If a paragraph reads like a list of commandments, rewrite it as a story or a tradeoff.
+- A little self-deprecating, now and then: own the mistakes (the Trader rewrite, the agent-written title that was confidently wrong, a course outline rescoped three times). The joke is on the author, never on the reader or on people who made a different call. Once or twice an article is plenty, and it never replaces the lesson the mistake taught.
 
 Avoid:
 
