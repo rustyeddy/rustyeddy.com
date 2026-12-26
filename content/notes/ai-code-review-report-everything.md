@@ -8,7 +8,7 @@ categories: ["Software Engineering"]
 tags: ["AI Agents", "Code Review", "Software Delivery", "agency"]
 summary: >-
   Good review instructions that left out one sentence cost two AI coding runs
-  all of their fix rounds. What was missing, and what I'm changing.
+  all of their fix rounds. What was missing, and what I changed.
 ---
 
 I had a well-written set of instructions for an AI code reviewer. They said
@@ -52,10 +52,10 @@ Two things, both obvious afterward:
 A person would probably have assumed both. The model did what it was told, which
 is the usual complaint about software.
 
-## What I'm changing
+## What I changed
 
-The [proposed change](https://github.com/rustyeddy/agency/issues/71) gives the
-two kinds of review different jobs:
+The [new instructions](https://github.com/rustyeddy/agency/pull/73) give the two
+kinds of review different jobs:
 
 1. **First review:** report every problem now. Go through the plan requirement
    by requirement and every changed file to its end, including help text,
@@ -67,15 +67,16 @@ two kinds of review different jobs:
 
 I tried both by hand while finishing the second run. Told to report everything,
 the reviewer listed nine places in one pass, six of them blocking. After one
-round of fixes, the follow-up approved the change with two minor notes. That's
-one trial, not proof, and the change isn't in agency yet.
+round of fixes, the follow-up approved the change with two minor notes. The new
+wording is now in agency. One trial isn't proof, so I'll be watching how the next
+few runs go.
 
 ## The tradeoff
 
 A narrower follow-up can let a real problem through that the first review
-missed. So late findings are still reported, just not always blocking, and the
-plan is to show them to me before anything is published. I decide whether one
-matters.
+missed. So late findings are still reported, just not always blocking, and agency
+now shows me whatever the approving review left before anything is published. I
+decide whether one matters.
 
 If you're setting up AI review for a team, check your own instructions for
 three things: that they ask for a complete list, that they say what a second
