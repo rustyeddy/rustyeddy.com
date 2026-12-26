@@ -10,6 +10,10 @@ weight: 7
 course_lesson: 2
 tags: ["Requirements", "Planning", "AI Agents", "Software Delivery", "Course"]
 categories: ["Software Engineering"]
+image: "/img/requirements-gathering.jpeg"
+image_alt: >-
+  Watercolor of a person and a robot working through plans and a checklist,
+  followed by the robot reviewing a clipboard at a wooden gate.
 summary: >-
   Planning decides what the first release does and what waits. An AI agent
   can run much of the requirements interview, as long as it asks about gaps
@@ -285,6 +289,8 @@ Two habits make it easier:
 2. **Keep the line in one place, under version control.** If the MVP line
    moves, it moves in a commit or an issue with a reason, not in a chat
    thread that only two people remember. (See: this course, three times.)
+
+![Trader's first-release scope: daily price bars ship. The intraday trading calendar waits until intraday data arrives.](/diagrams/trader-first-release-scope.webp)
 
 Agents make the second habit more important. An agent asked to "add support
 for X" may add it without checking whether X is in scope. Put the scope
