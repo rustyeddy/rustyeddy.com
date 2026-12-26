@@ -6,7 +6,6 @@ description: >-
   guessing. An interview skill, MVP scope and a one-page brief, from a free
   course.
 date: 2026-12-23
-draft: true
 weight: 7
 course_lesson: 2
 tags: ["Requirements", "Planning", "AI Agents", "Software Delivery", "Course"]
