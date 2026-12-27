@@ -2,83 +2,86 @@
 title: "Tell Your AI Code Reviewer to Report Everything the First Time"
 date: 2026-12-26
 description: >-
-  My AI code review instructions were clear but never said to report every
-  problem at once, so each fix round found something new. Here is the fix.
+  My AI code reviewer found problems one round at a time. Two runs hit their fix
+  limit before I asked the reviewer to report everything on the first pass.
 categories: ["Software Engineering"]
 tags: ["AI Agents", "Code Review", "Software Delivery", "agency"]
 summary: >-
-  Good review instructions that left out one sentence cost two AI coding runs
-  all of their fix rounds. What was missing, and what I changed.
+  Two AI coding runs ran out of chances to fix problems the reviewer could have
+  caught earlier. I gave the first review and the follow-up different jobs.
 ---
 
-I had a well-written set of instructions for an AI code reviewer. They said
-what blocks a change, what doesn't, and how to report it. They never said to
-report *everything*, and that omission cost me two blocked runs in a day.
+My AI code review instructions spelled out which problems should block a
+change and how to report them. They never asked the reviewer to report
+*everything* on the first pass. In one day, two runs stalled because the
+reviewer was still finding problems when the coder ran out of chances to fix
+them.
 
 ## What happened
 
 [agency](https://github.com/rustyeddy/agency) is the tool I use to run
 [the AI development life cycle](/software/ai-software-development-life-cycle/)
-on my own projects. One model writes the code, the repository's checks run, and
-a different model reviews the commit. The coder gets two fix rounds. After that
-the run stops and a person sorts it out.
+on my own projects. One model writes the code, then agency runs the repository's
+checks. If they pass, a different model reviews the commit. The coder gets two
+rounds to fix problems from the checks or the review. If there are still
+problems blocking the change, a person has to take over.
 
 Two runs in a row stopped that way:
 
 | Run | Round 1 | Round 2 | Round 3 |
 |---|---|---|---|
 | [Merge command](https://github.com/rustyeddy/agency/issues/67) | 3 blocking findings | 1 new | 1 new |
-| [Approval prompt](https://github.com/rustyeddy/agency/issues/69) | tests failed, no review | 1 blocking finding | 3 new |
+| [Approval prompt](https://github.com/rustyeddy/agency/issues/69) | Tests failed; no review | 1 blocking finding | 3 new |
 
-The findings were legitimate. The timing was the problem. In the second run, the
-last three were one mistake in three places: help text that still said a
-command changed nothing, when it now could. That text was already wrong when
-the reviewer first saw the code. It came up in the final round, when there were
-no fixes left to spend on it.
+In the second run, the help text still promised in three places that
+the command wouldn't make any changes, even though it now could. The
+reviewer could have flagged all three on its first pass. By the time
+it did, the coder had used up both fix rounds.
 
-Not every late finding was an oversight. One in the first run was caused by the
-fix for an earlier one, which is what a second review is for.
+In the first run, one of the fixes introduced a new problem. That's exactly
+what a follow-up review should catch.
 
 ## What was missing
 
-Two things, both obvious afterward:
+Looking back, I'd left two things out:
 
-- **Nothing asked for a complete list.** The instructions defined a blocking
-  finding carefully. They didn't say to keep looking after finding one.
-- **Nothing explained the follow-up.** Later rounds were handed the previous
-  findings with no word on what to do with them, so each round was a fresh
-  first review.
+- **Nothing asked for a complete list.** The reviewer knew what counted as a
+  blocking issue, but the instructions never told it to keep looking after it
+  found one.
+- **Nothing explained the follow-up.** The reviewer got the earlier findings
+  but no instructions to verify the fixes or check for problems they might have
+  introduced. It treated each round like another first pass.
 
-A person would probably have assumed both. The model did what it was told, which
-is the usual complaint about software.
+A human reviewer would probably have filled in those gaps. The model did what
+it was told, which is the usual complaint about software.
 
 ## What I changed
 
 The [new instructions](https://github.com/rustyeddy/agency/pull/73) give the two
 kinds of review different jobs:
 
-1. **First review:** report every problem now. Go through the plan requirement
-   by requirement and every changed file to its end, including help text,
-   comments, tests and docs the change makes false. Report a repeated mistake
-   in each place.
-2. **Follow-up review:** check that each blocking finding is fixed and that the
-   fix broke nothing. Still report anything else, but block only for wrong
-   results in normal use, lost data or money, or weaker security.
+1. **First review:** check every requirement in the plan and read every changed
+   file all the way through. Look for help text, comments, tests, and docs that
+   no longer match what the code does. Report every problem on this pass,
+   listing each place a mistake appears.
+2. **Follow-up review:** verify that each blocking issue was fixed and check
+   whether the fixes introduced new problems. Report any other findings, too,
+   but only block approval for problems that produce wrong results in normal
+   use, cause data or money loss, or weaken security.
 
-I tried both by hand while finishing the second run. Told to report everything,
-the reviewer listed nine places in one pass, six of them blocking. After one
-round of fixes, the follow-up approved the change with two minor notes. The new
-wording is now in agency. One trial isn't proof, so I'll be watching how the next
-few runs go.
+I tried the new instructions by hand while finishing the second run. On its
+first pass, the reviewer flagged nine places, six of them blocking. After
+one round of fixes, it approved the change and left two minor notes. I added
+the new wording to agency. I'll watch the next few runs to see if that holds up.
 
 ## The tradeoff
 
-A narrower follow-up can let a real problem through that the first review
-missed. So late findings are still reported, just not always blocking, and agency
-now shows me whatever the approving review left before anything is published. I
-decide whether one matters.
+A follow-up with fewer reasons to block can approve a change even when it
+finds a real problem the first review missed. Before anything is published,
+agency shows me the findings the reviewer reported without blocking the
+change. I decide whether any of them need a fix.
 
-If you're setting up AI review for a team, check your own instructions for
-three things: that they ask for a complete list, that they say what a second
-review is for, and that a person sees whatever didn't block. A clear definition
-of a problem isn't the same as an instruction to find all of them.
+If you're setting up AI review for a team, ask for a complete list of findings
+on the first pass and spell out what the follow-up should verify. Make sure a
+person sees any findings that didn't block approval. A clear definition of a
+problem isn't the same as an instruction to find all of them.
