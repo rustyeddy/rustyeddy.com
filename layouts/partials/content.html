@@ -4,7 +4,11 @@
 	<article class="article">
 	  {{ .Content }}
 	</article>
-	{{ if and .IsPage (in (slice "notes" "iot") .Section) }}{{ partial "newsletter-link.html" . }}{{ end }}
+	{{ if and .IsPage (eq .Section "notes") }}
+	    <div class="my-5">{{ partial "email-signup-card.html" . }}</div>
+	{{ else if and .IsPage (eq .Section "iot") }}
+	    {{ partial "newsletter-link.html" . }}
+	{{ end }}
 	{{- partial "cluster-navigation.html" . -}}
 	{{- partial "related-content.html" . -}}
     </div>
