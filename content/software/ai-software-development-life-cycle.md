@@ -182,8 +182,8 @@ an automatic check and gray is work that a model or a script does.
 
 Here's what works as of
 [`cc5f985`](https://github.com/rustyeddy/agency/commit/cc5f98550af28679e6bb8e77b9e0121678df03e7)
-(December 24, 2026). It's moving fast, so check the
-[repository](https://github.com/rustyeddy/agency) for the current state.
+(December 24, 2026). It's moving fast, so the
+[agency project page](/projects/agency/) keeps the current state.
 
 - **Plan.** Reads a GitHub issue and the repository at a pinned commit
   and returns a scope, acceptance checks, risks and steps. It writes
@@ -234,7 +234,7 @@ decided to merge it.
 ### What isn't built yet
 
 This list goes out of date quickly, so treat it as a snapshot from
-December 24, 2026.
+December 24, 2026. The [project page](/projects/agency/) has the latest.
 
 - **The last steps are still moving to Go.** Develop has made the move.
   Publish can only show a preview so far, and merge and cleanup still run on
