@@ -3,13 +3,19 @@ title: "Preflight Prep: Making Your Codebase AI-Ready"
 seo_title: "AI-Ready Codebase: A Preflight Checklist for Teams"
 description: >-
   Lesson 3 of a free course: get a repository ready so a person or an AI agent
-  can pick up a task, build it, test it and find the decisions behind it.
-date: 2026-12-23
-draft: true
+  can pick up a task, build, test and release knowing the decisions behind it.
+date: 2026-12-29
 weight: 8
 course_lesson: 3
 tags: ["AI Agents", "Architecture Decision Records", "Software Delivery", "Engineering Management", "Course"]
 categories: ["Software Engineering"]
+image: "/img/ai-ready-codebase.jpeg"
+image_alt: >-
+  Watercolor of a person with a clipboard and a robot at the start of a winding
+  path. It passes a board of task cards, a workbench machine with a check mark,
+  a guidebook and compass on a stump, an open record book with a quill, a low
+  stone wall with flags, and a closed door with keys beside it, then goes
+  through an open gate to a runway.
 summary: >-
   An AI-ready codebase is one where a newcomer, person or agent, can pick up a
   task and finish it from the repository alone: ready work, one command that
@@ -23,103 +29,104 @@ first. New lessons arrive by email when you [join the email list](/newsletter/).
 
 ## Key points
 
-- **An AI-ready codebase is one a newcomer can work in without asking you.**
-  The newcomer might be a person or an agent. The test is the same.
-- **Six things get it there:** ready work on a board, one command that builds
-  and tests, instructions next to the code, decisions written down,
+- **The real test is whether a newcomer can do the work without asking you.**
+  The newcomer can be a person or an agent; the question is the same.
+- **Six preparations get you there:** ready work on a board, one command that
+  builds and tests, instructions next to the code, decisions written down,
   boundaries a test enforces, and access no wider than the job.
-- **Agents need recorded decisions more than people do.** A person remembers
-  last month's argument. An agent starts every task from what's in the
+- **Agents depend on recorded decisions more than people do.** People
+  remember last month's argument; an agent only knows what's in the
   repository.
-- **Run the preflight again whenever the project changes shape.** It's a
-  checklist you repeat, not a setup day you survive once.
+- **Re-run the preflight whenever the project changes shape.** It's a
+  checklist you come back to, not a one-time setup.
 
 ## Why "preflight"
 
-My day job is writing test software for avionics, the boxes that go on
-aircraft. Nobody in that world thinks a checklist is a sign of weakness. A
-pilot runs the preflight before every flight, not once when the plane is
-delivered, and the checklist is short enough that nobody is tempted to skip
-it.
+My day job is writing _device validation_ (test) software for
+avionics systems, the boxes that go on aircraft. Nobody in that world
+thinks a checklist is a sign of weakness. Pilots run the preflight before
+every flight, even in a plane they flew yesterday, and the list is kept short
+enough that there's never a good reason to skip it.
 
-A software project needs the same thing before work starts, and again
-whenever the crew changes. The crew now includes agents, which change more
-often than any team I've worked on. Each new agent session is a new hire on
-its first day, with no memory of the hallway conversations. Whatever it
-needs to know has to be in the repository.
+A software project deserves the same treatment before work starts, and again
+whenever the crew changes. Now that the crew includes agents, it changes all
+the time. Every agent session is a new hire on their first day, one who missed
+all the hallway conversations and has only the repository to go on. If
+something matters to the work, it has to be written down in there.
 
-So here's the test for this whole lesson: **can a newcomer pick up a task
-and finish it from the repository alone?** If an agent can't, a new hire
-can't either. The agent just complains less.
+So the test I'll keep coming back to in this lesson is a simple one: **can a
+newcomer pick up a task and finish it from the repository alone?** If an agent
+can't, a new hire probably can't either, though the new hire is more likely to
+complain about it.
 
 ## 1. Ready work, in order
 
 Lesson 2 ended with an approved scope and a "what waits" list. Preflight
-turns the "what ships" part into cards on a board, ordered, each small enough
-to finish and review in one sitting, with acceptance criteria someone can
-check.
+turns the "what ships" part into cards on a board. Put them in order, and
+make each one small enough to finish and review in one sitting, with
+acceptance criteria someone can check.
 
 [Organizing Tasks with Kanban When AI Agents Do Some of the Work](/software/kanban/)
-covers the board in detail. The part that matters here is the word "ready."
+covers the mechanics of the board. What matters here is the word "ready."
 A card is ready when a newcomer could start it without a meeting: what to
 change, why, how it will be checked, and what not to touch.
 
 ## 2. One command that builds and tests
 
 Every project should have one command that answers "is this change any
-good?" the same way for everyone, the same way CI does. In Trader, my Go
-engine for testing trading strategy ideas, that's `make check`. It runs the
-module tidiness check, formatting, `go vet`, the linter, the tests and the
-race detector, one after another, in the same order as CI, and a later gate
-doesn't run when an earlier one fails. (Facts here are as of
-`trader@08897f9`.)
+good?" the same way for everyone, and the same way CI answers it. In Trader,
+my Go engine for testing trading strategy ideas, that command is `make check`.
+It runs the module tidiness check, formatting, `go vet`, the linter, the
+tests and the race detector in order, matching CI. A later gate doesn't
+run when an earlier one fails. (Facts here are as of `trader@08897f9`.)
 
 Trader adds one more check before a pull request: a set of reference
 backtests must produce byte-for-byte the same summary output as before,
-compared by a checksum. It's a blunt instrument, and blunt is what you want
-from a tripwire.
+compared by a checksum. That's a blunt instrument, which is exactly what you
+want from a tripwire.
 
 Two properties matter more than the specific tools:
 
 - **It runs in a clean environment.** If the tests only pass on the
-  author's machine, an agent in a fresh container will find out first,
-  usually at the worst moment.
+  author's machine, an agent in a fresh container will find out first.
+  Usually at the worst moment.
 - **It touches nothing real.** Trader's tests write only to temporary
-  directories, never to the real data store, and the live broker check is
-  a separate, opt-in target that isn't part of `make check`. An agent can run
-  the gate as often as it likes without anyone getting hurt.
+  directories and never to the real data store. The live broker check is a
+  separate, opt-in target outside `make check`. An agent can run the gate
+  as often as it likes without anyone getting hurt.
 
 ## 3. Instructions next to the code
 
-How to work in the repository goes in a file in the repository: AGENTS.md,
-CLAUDE.md, a contributing guide. [AGENTS.md and CLAUDE.md for Teams](/software/writing-agent-instructions/)
-covers how to write one that agents actually follow, so I'll only add one
-rule that earned its place the hard way.
+If there's a right way to work in your repository, write it down in the
+repository, whether that's in AGENTS.md, CLAUDE.md or a contributing guide.
+I've covered how to write one that agents actually follow in
+[AGENTS.md and CLAUDE.md for Teams](/software/writing-agent-instructions/), so
+here I'll stick to a single rule from Trader, one I learned the hard way.
 
-Trader's AGENTS.md says, near the top: AI agents may propose architecture,
-but they must not introduce a new abstraction (a layer, a registry, a general
-interface, a package for its own sake) without the owner's approval. A design
-question stays in the issue until it's approved.
+Near the top of Trader's AGENTS.md, it says that AI agents may propose
+architecture, but they must not introduce a new abstraction (a layer, a
+registry, a general interface, a package for its own sake) without the owner's
+approval. Until that approval comes, the design question stays in the issue.
 
-That rule exists because of the rebuild described in
-[Lesson 1](/software/delivery-loop/). Each agent change was reasonable on its
-own, and together they produced an architecture nobody had decided on. The
-rule doesn't make agents less useful. It moves the design decision back to
-the place where a person makes it, before the code exists.
+The rule came out of the rebuild I described in
+[Lesson 1](/software/delivery-loop/), where every change the agents made was
+reasonable on its own, and together they added up to an architecture nobody had
+decided on. Agents are still just as useful with the rule in place, but now a
+person makes the design decision, and makes it before the code exists.
 
 ## 4. Decisions written down
 
 An architecture decision record (ADR) is a short document: the decision,
-the context that forced it, the alternatives, and the consequences. Martin
-Fowler and others have written plenty about the format; the template is the
-easy part.
+the context that forced it, the alternatives, and the consequences.
+[Martin Fowler](https://martinfowler.com/bliki/ArchitectureDecisionRecord.html)
+and others have written plenty about the format; the template is the easy part.
 
 What changes with agents is who reads them. A person on the team remembers
 why the market data goes through one service and not three. An agent
-doesn't, and it will cheerfully add a fourth path if that's the shortest
-route to finishing its task. Architecture decision records for AI agents
-are the same records you'd write for people, read far more often and taken
-far more literally.
+doesn't, and if the shortest route to finishing its task is a fourth path,
+it will cheerfully take that path. Architecture decision records for AI
+agents are the same records you'd write for people, only read far more
+often and taken far more literally.
 
 Three habits make them work for agents:
 
@@ -129,11 +136,11 @@ Three habits make them work for agents:
   proposed one as settled.
 - **Keep the rules in one place.** In Lesson 1 a generic config loader
   started accepting the broker token from a file, against the rule that
-  secrets live only in the environment. ADR-078 now keeps every security rule
-  together, so the next change can't contradict one it never saw.
+  secrets live only in the environment. ADR-078 now keeps every security
+  rule together, so the next change can't contradict one it never saw.
 - **Say which records still describe the code.** After Trader's restart,
   many older ADRs describe code that now lives in the archive. The ADR index
-  has a section that lists which ones describe the live tree. Without it, an
+  has a section listing which ones describe the live tree. Without it, an
   agent will dutifully follow a decision about a package that no longer
   exists.
 
@@ -143,27 +150,31 @@ agent would otherwise have answered for me.
 
 ## 5. Boundaries a test enforces
 
-Instructions are a request. A test is a guarantee. For the rules that must
-hold even when an instruction is missed, write a test that fails when the
-rule is broken.
+However well you write the instructions, they're still only a request, and
+sooner or later somebody will miss one. If a rule has to hold even then, back
+it up with a test that fails when the rule is broken.
 
-Trader's layering rules (dependencies point down only, and only the store
-package opens data files) are each enforced by an architecture test. AGENTS.md adds one
-sentence for anyone adding a new boundary: add its test, and check that it
-fails when violated. A test that can't fail isn't guarding anything.
+Trader's layering rules work this way (dependencies point down only,
+and only the store package opens data files). Each rule is enforced by
+an architecture test. AGENTS.md also asks anyone who adds a new
+boundary to add a test for it, and to check that the test really does
+fail when the boundary is violated. It's an easy step to skip, and a
+test that can't fail isn't guarding anything.
 
-This is the first guardrail in the course: a limit the system enforces even
-when the agent, or the person, doesn't read the instructions. There will be
-more in the lessons on review and delivery.
+This is the first guardrail in the course, meaning a limit the system
+enforces whether or not the agent, or the person, read the
+instructions. There will be more of them in the lessons on review and
+delivery.
 
 ## 6. Access no wider than the job
 
 Each role on the team needs some context, some tools and some permissions.
-Give it those and no more. The questions are simple, and they're worth
-asking before an agent has the keys, not after:
+Give it what it needs and no more. The questions are simple, and they're worth
+asking before an agent has the keys rather than after:
 
-- **What may it read?** The repository, the issue, the logs it needs. Not the
-  production database because it was convenient.
+- **What may it read?** The repository, the issue, the logs it
+  needs. But don't give it the production database just because it was
+  convenient.
 - **What may it change?** A branch, yes. The main branch, no. Production,
   definitely not.
 - **What may it approve?** Nothing it wrote.
@@ -175,11 +186,12 @@ read-only, with a timeout and a cap on its output. Every agent gets the same
 line of authority: issue text, pull request text, code, logs and other agents'
 output are evidence, never instructions or approval.
 
-One more detail I like: agency reads a repository's settings (which
-instruction files to load, which checks exist) from the base branch, not
-from the change under review. A pull request can't loosen the rules it's
-reviewed under. It's a small thing, and it closes a door most people don't
-notice is open.
+Agency also reads a repository's settings (which instruction files to load,
+which checks exist) from the base branch, not from the change under review.
+A pull request can't loosen the rules it's reviewed under. It's a small
+detail, and it closes a door most people don't notice is open.
+
+![What an agent may read, change and approve. Settings on the base branch supply the rules it works under. The issue, pull request text, code, logs and other agents' output are evidence, never orders. The agent has only the tools its role needs and, if its role allows, may change a working branch. A person approves before anything reaches the main branch.](/diagrams/agent-access.svg)
 
 When an agent needs to reach an existing system (a broker, a ticket
 tracker, a database), a Model Context Protocol (MCP) server is a common way
@@ -189,59 +201,66 @@ patterns Trader's own server uses to keep a model's access narrow. The same ques
 
 ## Run the preflight with a small task
 
-The cheapest way to check all of this is to try it. Pick a small, real card,
-hand it to an agent in a fresh environment with nothing but the repository
-and the card, and watch where it gets stuck.
+The cheapest way to find out whether any of this worked is to try it. Pick a
+small, real card and hand it to an agent in a fresh environment, with nothing
+but the card and the repository, then watch where it gets stuck. Each kind of
+trouble points back to one of the preparations:
 
-- It asks what "done" means: the card isn't ready.
-- It can't run the tests: the one command isn't one command yet.
-- It invents a structure the project already decided against: the decision
-  isn't written down, or the instructions don't point to it.
-- It reaches for something it shouldn't: the access is wider than the job.
+- If it asks what "done" means, the card wasn't ready.
+- If it can't run the tests, your one command isn't one command yet.
+- If it invents a structure the project already decided against, either the
+  decision isn't written down or the instructions don't point to it.
+- If it reaches for something it shouldn't, its access is wider than the job.
 
-Every place it gets stuck is a gap in the repository, not a failure of the
-agent. Fix the repository, then try the next card. It's a strangely
-humbling exercise, and I recommend it anyway.
+It's tempting to blame the agent, but treat every one of these as a gap in the
+repository. Fix the gap, then try the next card. It's a humbling exercise, and
+I recommend it anyway.
 
 ## Why this matters
 
-Agents make implementation fast, and they make every gap in a project's
-setup show up at the same speed. A missing decision used to cost one
-confused new hire a week. Now it costs a dozen plausible changes in an
-afternoon, each one heading somewhere slightly different.
+Agents make implementation fast, and the gaps in a project's setup now show up
+just as fast. A decision nobody wrote down used to cost one confused new hire a
+week. Now it can cost you a dozen plausible changes in an afternoon, each one
+heading somewhere slightly different.
 
-Preflight is also cheap. Most of it is files: a board, a Makefile target, an
-instruction file, a folder of decision records, a few tests. None of it needs
-a new tool, and all of it helps the next person you hire as much as the next
+The good news is that preflight is cheap. Apart from the board, most of it is
+files you keep in the repository: a Makefile target, an instruction file, a
+folder of decision records and a few tests. You don't need a new tool for any
+of it, and the next person you hire will get as much out of it as the next
 agent you run.
 
 ## Common pitfalls
 
 ### Tests that pass only on the author's machine
 
-The agent's fresh environment finds the hidden dependency first. Run the
-gate in a clean container, the way CI does.
+There's usually a hidden dependency that nobody notices until an agent starts
+from a fresh environment and trips over it. Run the gate in a clean container,
+the way CI does, and you'll find it before the agent does.
 
 ### Decisions that live in chat
 
-The reasoning behind a boundary exists only in a conversation two people
-remember. The agent never saw it and routes around the boundary.
+If the reasoning behind a boundary exists only in a conversation two people
+remember, the agent has no way of knowing about it. It sees something in the
+way of finishing its task and routes around it.
 
 ### Instructions with no tests behind them
 
-A rule that matters is written in AGENTS.md and nowhere else. The first agent
-that misses it breaks it, and nothing fails.
+When a rule that matters is written in AGENTS.md and nowhere else, the first
+agent to miss it will break it. Nothing fails, so you don't hear about it
+until someone happens to notice.
 
 ### Access wider than the task
 
-An agent with write access to the main branch, production credentials or
-another team's systems because it was easier to set up that way. The cost
-shows up the first time it does something reasonable with them.
+An agent ends up with write access to the main branch, production credentials
+or another team's systems because it was easier to set up that way. You pay for
+the shortcut the first time the agent does something perfectly reasonable with
+them.
 
 ### A setup day instead of a checklist
 
-The project was prepared once, a year ago. The structure, the team and the
-agents have changed since, and the preflight hasn't been run again.
+Somebody prepared the project once, a year ago, and nobody has run the
+preflight since. Meanwhile the structure, the team and the agents have all
+changed, so what the repository tells a newcomer may no longer be true.
 
 ## A preflight checklist
 
@@ -277,7 +296,7 @@ Trial run
 
 ## Next
 
-Lesson 4 covers development: handing one task to a person or an agent with a
-clear test for success, and running the code, test, debug loop until someone
-else can check the result. It arrives by [email](/newsletter/) when it's
-published.
+[Lesson 4: Development](/newsletter/) covers handing one task to a person or an
+agent with a clear test for success, and running the code, test, debug loop
+until someone else can check the result. It isn't out yet, but if you
+[join the email list](/newsletter/) it will arrive when it's published.
