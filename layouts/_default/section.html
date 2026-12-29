@@ -22,5 +22,12 @@
 	<div class="col"></div>
     </div>
     {{ end }}
+    {{ if $isNotes }}
+    <div class="row my-5">
+	<div class="col"></div>
+	<div class="col-lg-8">{{ partial "email-signup-card.html" . }}</div>
+	<div class="col"></div>
+    </div>
+    {{ end }}
 </div>
 {{ end }}

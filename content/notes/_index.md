@@ -16,6 +16,7 @@ want the polished architecture and delivery paths.
 
 These are the strongest current notes:
 
+- [Tell Your AI Code Reviewer to Report Everything the First Time](/notes/ai-code-review-report-everything/) covers two AI coding runs that used up their fix rounds, and the review instructions that were missing.
 - [Build an MCP Server in Go](/notes/mcp-claude-tools/) builds a typed, write-gated MCP server with the official Go SDK and connects it to Claude Code.
 - [Adafruit Soil Moisture Sensor (I2C) vs. Cheap Capacitive Sensors](/notes/soil-moisture-adafruit/) covers sensor reliability, calibration, protection, and an I2C sensor with code.
 

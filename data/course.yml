@@ -1,0 +1,20 @@
+# The free course on delivering software with AI, shown in the left
+# sidebar of every /software/ page (layouts/partials/software-sidebar.html).
+# Lessons appear in this order. Each page is linked once it exists;
+# until then its label shows without a link. Supporting articles are
+# every other /software/ page, listed below the course.
+lessons:
+  - page: "software/delivery-loop"
+    title: "Lesson 1: The Software Delivery Loop"
+  - page: "software/requirements-gathering-with-ai"
+    title: "Lesson 2: Planning"
+  - page: "software/ai-ready-codebase"
+    title: "Lesson 3: Preflight prep"
+  - page: "software/delegate-coding-tasks-to-ai-agents"
+    title: "Lesson 4: Development"
+  - page: "software/ai-code-review-checklist"
+    title: "Lesson 5: Review"
+  - page: "software/deploying-ai-generated-code-to-production"
+    title: "Lesson 6: Deliver"
+  - page: "software/ai-bug-triage"
+    title: "Lesson 7: Feedback"
