@@ -9,6 +9,8 @@ weight: 80
 tags: ["Wireframes", "Storyboards", "Use Cases", "Product Design", "Software Engineering"]
 categories: ["Software Engineering"]
 summary: "A practical guide to using storyboards for user flows and wireframes for screen decisions before implementation begins."
+aliases:
+  - /software/website-design-process/
 ---
 
 [Use cases](/software/use-cases/) define what a user needs to accomplish.
