@@ -386,7 +386,6 @@ finding, not a failure.
 
 ## Next
 
-Lesson 2 covers planning: the problem, the customer, success criteria, and
-scoping a first release so it can actually ship. It arrives by
-[email](/newsletter/) when it's published. Until then, the deeper articles
-linked above cover parts of each activity.
+[Lesson 2: Planning](/software/requirements-gathering-with-ai/) covers the
+problem, the customer, success criteria, and scoping a first release so it can
+actually ship. The deeper articles linked above cover parts of each activity.
