@@ -397,8 +397,8 @@ from Lesson 1, the first four lines are already done.
 
 ## Next
 
-Lesson 3 covers preflight prep: getting the project ready so a person or an
-agent can pick up a task, build it, test it and find the decisions behind it
-without asking you first. It arrives by [email](/newsletter/) when it's
-published. In the meantime, [The AI Software Development Life Cycle](/software/ai-software-development-life-cycle/)
-shows the planning gate in the context of the whole cycle.
+[Lesson 3: Preflight Prep](/software/ai-ready-codebase/) covers getting the
+project ready so a person or an agent can pick up a task, build it, test it and
+find the decisions behind it without asking you first. To see the planning gate
+in the context of the whole cycle, read
+[The AI Software Development Life Cycle](/software/ai-software-development-life-cycle/).
