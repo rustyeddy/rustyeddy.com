@@ -296,7 +296,6 @@ Trial run
 
 ## Next
 
-[Lesson 4: Development](/newsletter/) covers handing one task to a person or an
-agent with a clear test for success, and running the code, test, debug loop
-until someone else can check the result. It isn't out yet, but if you
-[join the email list](/newsletter/) it will arrive when it's published.
+[Lesson 4: Development](/software/delegate-coding-tasks-to-ai-agents/) covers
+handing one task to a person or an agent with a clear test for success, and
+running the code, test, debug loop until someone else can check the result.
