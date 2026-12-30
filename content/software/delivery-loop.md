@@ -24,6 +24,8 @@ summary: >-
   and the developer task loop that runs inside it many times per
   release. AI agents do most of their work in the inner loop. People
   decide what goes in and whether what comes out is accepted.
+aliases:
+  - /software/agile-software-development/
 ---
 
 *Lesson 1 of a free course on delivering software with AI on the team.
@@ -54,9 +56,9 @@ matter even more than before, definitely not less:
   are where most of the cost and risk live, and agents speed up none of them
   on their own.
 
-The rest of this course is a lesson per activity in the delivery loop. This
-lesson is the map. For the same loop written out stage by stage, with the gate
-at each stage and who decides, see the companion article
+The rest of this course is six more lessons that follow the delivery loop. This
+lesson is the map. For the path a single change takes, stage by stage, with
+the gate at each stage and who decides, see the companion article
 [The AI Software Development Life Cycle](/software/ai-software-development-life-cycle/).
 
 ## The infinity loop, with its left side opened up
@@ -101,15 +103,17 @@ Lesson 2 covers planning.
 **Design: how should we solve it?** Non-functional requirements, security,
 architecture, and the decisions worth recording so the next person (or
 agent) knows why. Design ends in work someone can execute:
-[task cards an agent can finish](/software/use-cases-to-tasks/). Lesson 3.
+[task cards an agent can finish](/software/use-cases-to-tasks/). Lesson 3
+covers recording those decisions and enforcing them.
 
 **Setup: how will the team work?** Roles, decision authority, the
 repository, CI, test strategy, the definition of done, and the instructions
 every person and agent follows. You bootstrap this once and keep adjusting it. See
 [AGENTS.md and CLAUDE.md for Teams](/software/writing-agent-instructions/)
-for the agent side. Lesson 4.
+for the agent side. Lesson 3 covers this too, as preflight prep.
 
-**Developing: how do we build and verify it?** The task loop, below. Lesson 5.
+**Developing: how do we build and verify it?** The task loop, below.
+Lesson 4 covers development, and Lesson 5 covers review.
 
 **Delivering: how does it reach customers?** Acceptance tests,
 documentation, versioning, deployment and rollback. A change isn't delivered
@@ -119,11 +123,12 @@ until a customer can use it. See the
 **Production: how do we keep it working?** Monitoring, incidents, patches.
 This is the part demos skip, and where the software spends most of its
 life. After all, successful software takes on a life well beyond the
-demo, and nobody demos a pager going off at 3 a.m. Lesson 7.
+demo, and nobody demos a pager going off at 3 a.m. Lesson 6
+covers this along with delivery.
 
 **Feedback: what did we learn?** Bugs, requests, usage data, retrospectives.
 Feedback is what turns the line from idea to production into a loop: it
-decides what the next round of planning works on. Lesson 8.
+decides what the next round of planning works on. Lesson 7.
 
 A proof of concept can skip most of this, and that's fine as long as
 everyone knows it's a proof of concept.
@@ -197,8 +202,14 @@ the program does what it needs to do.
 
 ## Following Trader through both loops
 
-Trader, my Go framework for FX strategy research, is the running example in
-this course. Here is one real trip around its delivery loop. Facts are as of
+[Trader](/projects/trader/), my Go framework for FX strategy research, is the
+primary example in this course. Alongside it I'll use
+[agency](https://github.com/rustyeddy/agency), my open-source orchestrator, to
+show what I'm learning about managing a team of AI agents.
+[RedEye](/projects/redeye/) and [OttO](/projects/otto/) may turn up from time
+to time.
+
+Here is one real trip around Trader's delivery loop. Facts are as of
 `trader@0090b0b` (December 2026); Trader is mid-rebuild, so details will
 move.
 
@@ -265,7 +276,7 @@ move.
   rich.
 
   Strategy agents can ask for a trade, but they cannot size, approve
-  or place orders. Lesson 3 covers why.
+  or place orders. Lesson 3 covers how to set limits like that.
 
   Smaller decisions get recorded as ADRs too. One came from a generic
   config loader that quietly started accepting the broker API token
@@ -304,6 +315,10 @@ project of significant size and complexity, what matters is staying on
 top of the architecture and direction while everything moves at high
 speed.
 
+How I got from one agent writing code to a process with a check at
+every stage is its own story, mistakes included:
+[The AI Software Development Life Cycle, Learned the Hard Way](/software/ai-software-development-life-cycle/).
+
 ## Why this matters
 
 When agents make the task loop fast, the delivery loop doesn't speed up to
@@ -317,11 +332,12 @@ the inner loop are made by someone who can be held to them.
 
 ## Common pitfalls
 
-### Treating the loop as gates
+### Treating the loop as a waterfall
 
-"We'll do security after design is done" turns a loop into a
-waterfall, and the problems arrive late and become expensive. Every
-activity can come back around.
+"We'll do security after design is done" turns a loop into a one-way
+trip, and the problems arrive late and become expensive. Checking each
+change before it moves on is fine; every activity can still come back
+around.
 
 ### Letting the author accept its own work
 
@@ -343,8 +359,9 @@ teaches you.
 
 ## How to use this course
 
-The course follows the loop: one lesson per activity, then a final lesson
-that puts it all together as one checklist. You can use it two ways:
+The course follows the loop in seven lessons, counting this one. Some cover
+more than one activity, and the last one ends with the whole course on one
+page. You can use it two ways:
 
 - **Starting a new project:** work through the lessons in order, and build
   each piece as you go.
@@ -369,7 +386,6 @@ finding, not a failure.
 
 ## Next
 
-Lesson 2 covers planning: the problem, the customer, success criteria, and
-scoping a first release so it can actually ship. It arrives by
-[email](/newsletter/) when it's published. Until then, the deeper articles
-linked above cover parts of each activity.
+[Lesson 2: Planning](/software/requirements-gathering-with-ai/) covers the
+problem, the customer, success criteria, and scoping a first release so it can
+actually ship. The deeper articles linked above cover parts of each activity.
