@@ -85,8 +85,8 @@ When I took a closer look, I found seven pages that had been deleted
 or merged over the past two years without proper redirects. Those are
 all fixed now. Most of the remaining errors appear to be bots
 requesting pages that never existed. Since redirects won't resolve
-those, I don't expect the number to drop to zero. Lesson 7 picks up what
-that number turned out to mean.
+those, I don't expect the number to drop to zero. [Lesson 7](/software/ai-bug-triage/)
+picks up what that number turned out to mean.
 
 The pipeline hadn't done anything wrong, exactly. It checked what I told it to
 check. But nobody, me included, had looked at what a reader arriving from an old
@@ -256,7 +256,7 @@ After
 
 ## Next
 
-[Lesson 7: Feedback](/newsletter/) covers turning what production tells you into
+[Lesson 7: Feedback](/software/ai-bug-triage/) covers turning what production tells you into
 the next plan, and into changes in how the team, people and agents alike, does
-the work. It isn't out yet, but if you [join the email list](/newsletter/) it
-will arrive when it's published.
+the work. New articles arrive by email when you
+[join the email list](/newsletter/).
