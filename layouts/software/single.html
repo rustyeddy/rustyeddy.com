@@ -1,20 +1,13 @@
 {{ define "main" }}
 
 <div class="container">
-    <div class="row pt-4 mb-5 mt-5">
-	<div class="col"></div>
-	<div class="col-8 text-center">
-	    {{ $imageAlt := .Params.image_alt | default .Params.imageAlt | default (printf "Cover image for %s" .Title) }}
-	    {{ partial "responsive-image.html" (dict "src" .Params.image "alt" $imageAlt "class" "img-fluid justify-content-center" "sizes" "(min-width: 1200px) 760px, (min-width: 992px) 640px, 66vw" "eager" true) }}
-	</div>
-	<div class="col"></div>
-    </div>
-</div>
 
-<div class="container">
-
-    <div class="row mt-4">
+    <div class="row mt-5">
 	<div class="col-lg-8 pl-4 pr-4">
+	    {{ with .Params.image }}
+	    {{ $imageAlt := $.Params.image_alt | default $.Params.imageAlt | default (printf "Cover image for %s" $.Title) }}
+	    {{ partial "responsive-image.html" (dict "src" . "alt" $imageAlt "class" "img-fluid mb-4" "sizes" "(min-width: 1200px) 760px, (min-width: 992px) 640px, 100vw" "eager" true) }}
+	    {{ end }}
 	    <article class="article">
 		{{ .Content }}
 	    </article>

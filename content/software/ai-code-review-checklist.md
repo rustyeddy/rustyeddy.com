@@ -269,7 +269,7 @@ Reviewed head:            Decided by:            Date:
 
 ## Next
 
-[Lesson 6: Deliver](/newsletter/) covers getting the approved change to the
+[Lesson 6: Deliver](/software/deploying-ai-generated-code-to-production/) covers getting the approved change to the
 people who use it, checking that it works in their hands, and deciding who
-watches it once it's there. It isn't out yet, but if you
-[join the email list](/newsletter/) it will arrive when it's published.
+watches it once it's there. New lessons arrive by email when you
+[join the email list](/newsletter/).
