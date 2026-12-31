@@ -1,0 +1,26 @@
+// Original diagram for rustyeddy.com: an approval belongs to one commit.
+// Blue: a person decides. Red: the approval no longer applies.
+digraph pinned {
+  rankdir=TB;
+  // Cap intrinsic width at 624 CSS pixels for the article column.
+  size="6.5,8";
+  bgcolor="transparent";
+  pad=0.12;
+  nodesep=0.7;
+  ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15,
+        color="#555555", fillcolor="#f4f4f4", margin="0.18,0.10"];
+  edge [fontname="Helvetica", fontsize=13, color="#555555"];
+
+  a        [label="Commit A is the head"];
+  review   [label="Checks and review\nrun on commit A"];
+  approved [label="A person approves commit A", fillcolor="#e3eefb", color="#2b6cb0"];
+  merge    [label="Merge commit A"];
+  stale    [label="Commit B is the head\nthe approval of A is stale", fillcolor="#fdecea", color="#c53030"];
+  again    [label="Checks and review\nrun again, on commit B"];
+
+  a -> review -> approved;
+  approved -> merge [label="nothing new pushed   "];
+  approved -> stale [label="   the author pushes commit B"];
+  stale -> again;
+}

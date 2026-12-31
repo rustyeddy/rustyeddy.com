@@ -316,7 +316,6 @@ Checks run by: ______ (not the author), on base and candidate
 
 ## Next
 
-[Lesson 5: Review](/newsletter/) covers committing and review: deciding whether
-a change is ready to merge, with an independent review against the task and the
-evidence. It isn't out yet, but if you [join the email list](/newsletter/) it
-will arrive when it's published.
+[Lesson 5: Review](/software/ai-code-review-checklist/) covers committing and
+review: deciding whether a change is ready to merge, with an independent review
+against the task and the evidence.
