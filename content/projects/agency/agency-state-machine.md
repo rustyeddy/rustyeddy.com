@@ -30,9 +30,9 @@ this picks up where it stops.
 - **Save the decision before acting on it.** After a crash, an action that may
   already have happened is checked for evidence before it runs again.
 - **Every loop gets a limit or a person.**
-- **The pieces aren't all joined yet.** Pull request review and merging run on
-  a durable engine. Workflows written as JSON run too, but an interrupted one
-  can't be resumed.
+- **The pieces aren't all joined yet.** `agency develop` runs on a durable
+  engine. Workflows written as JSON run too, but an interrupted one can't be
+  resumed.
 
 ## A list of agents goes a long way
 
@@ -98,12 +98,14 @@ the action had in fact gone through. The alternative is to guess, and a wrong
 guess either repeats the action or skips it. The limit is written down too:
 exactly-once effects in an outside system can't be guaranteed.
 
-## The first real use: pull requests
+## agency's own workflow moves over
 
-On December 30, three parts of `agency develop` moved onto the durable engine:
-review, revision and merging of pull requests. That isn't the whole software
-life cycle, but it's a part where work goes backward.
+On December 29 and 30, `agency develop` moved onto the durable engine: starting
+a run, coding and fix rounds, checks, review, publishing, revision and merging.
+Each part has its own small state machine. There still isn't one machine that
+follows an issue from plan to merge.
 
+Review is a good one to look at, because it's a part where work goes backward.
 The
 [review machine](https://github.com/rustyeddy/agency/blob/cb53ccc/workflows/sdlc/internal/review_machine.go)
 has three states: `awaiting_review`, `reviewing` and `reviewed`. Two of its
@@ -157,7 +159,9 @@ Read it from the top: a writer drafts, a worker checks the links, and a person
 approves. A failed check or a request for changes sends the work back to
 `drafting`.
 
-**Each state has one action,** done by an agent, a worker or a person. The keys
+![State diagram of the document-review workflow. Work starts in drafting, done by an agent. Ready leads to checking, done by a worker, and blocked leads to stopped. In checking, passed leads to approval, decided by a person, and failed leads back to drafting. In approval, granted leads to done and changes leads back to drafting. A fourth entry to drafting goes to stopped instead.](/diagrams/agency-document-review.svg)
+
+**Each state except an end state has one action,** done by an agent, a worker or a person. The keys
 of `on` are the only outcomes it may report. The writer can answer `ready` or
 `blocked`, and the table does the rest. An agent can't name a state or give an
 approval.
@@ -263,8 +267,8 @@ and you're maintaining a programming language that nobody meant to design.
 - Save the decision before acting on it, and treat an action with an unknown
   result as unknown.
 - Give every loop a limit or a person.
-- Start with a plain list. Consider a table when work has to go back a step or
-  survive an interruption.
+- Start with a plain list. Consider a table when work has to go back a step, and
+  durable storage when it has to survive an interruption.
 
 For how the gates around these steps came about, read
 [The AI Software Development Life Cycle, Learned the Hard Way](/software/ai-software-development-life-cycle/).
