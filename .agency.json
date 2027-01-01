@@ -1,5 +1,12 @@
 {
   "version": 1,
   "default_branch": "master",
-  "instructions": ["AGENTS.md", "POSITIONING.md", "EDITORIAL.md"]
+  "instructions": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "POSITIONING.md",
+    "EDITORIAL.md",
+    "STYLEGUIDE.md"
+  ],
+  "checks": ["make check-site"]
 }
