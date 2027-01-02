@@ -4,12 +4,20 @@ seo_title: "AI Bug Triage and Coding Agent Retrospectives for Small Teams"
 description: >-
   Lesson 7 of a free course: turn production feedback into the next plan with
   AI bug triage, and run retrospectives that improve the people and the agents.
-date: 2026-12-23
-draft: true
+date: 2027-01-01
 weight: 12
 course_lesson: 7
 tags: ["Bug Triage", "Retrospectives", "AI Agents", "Software Delivery", "Course"]
 categories: ["Software Engineering"]
+image: "/img/ai-bug-triage.jpeg"
+image_alt: >-
+  Watercolor of feedback coming back along a path. A villager with leaves in
+  their hair steps off a wooden bridge and tips a basket of leaves and broken
+  planks into a startled robot's wheelbarrow. At a table, a second robot in a
+  green visor studies a heap of leaves through a magnifying glass, beside a
+  plank, a hinge and a boot, while a person picks out one broken plank. Last,
+  the first robot walks ahead of a new bridge on a cart, carrying a measuring
+  stick toward a path that winds into the trees.
 summary: >-
   Feedback is what turns the delivery line into a loop. AI bug triage can
   gather evidence, reproduce and route reports, while a person sets priority.
@@ -24,13 +32,16 @@ you [join the email list](/newsletter/).*
 
 ## Key points
 
-- **Feedback closes the loop.** It's the step that decides what the next round
-  of planning works on, and without it the delivery loop is a line.
-- **AI bug triage does the legwork; a person sets priority.** Agents gather
-  logs, try to reproduce, check for duplicates and draft the issue. Deciding
-  what matters most stays with someone accountable for it.
-- **Every escaped problem gets one question:** what change to a skill, a
-  handoff, a test or a review would have caught it sooner?
+- **Feedback closes the loop.** It's the step that decides what the
+  next round of planning works on, and without it the delivery loop is
+  a straight path with a finish line.
+- **AI bug triage does the legwork, then a person sets the priority.**
+  Agents gather logs, try to reproduce problems, check for duplicates
+  and draft the issue. Deciding what matters most stays with someone
+  accountable for it.
+- **When a problem slips through, fix the process too.** Fix the bug, then ask
+  what would have caught it sooner: a better instruction to the agent, a
+  clearer handoff, another test, or a closer review.
 - **Change one thing at a time,** and check whether it helped on the next
   comparable tasks.
 - **Measure delivery, not activity.** Lead time, change failure rate and time
@@ -54,29 +65,31 @@ asked for, so it can't tell a reader with an old bookmark from a bot probing
 for pages that never existed. Very short, single-page visits look a lot more
 like the second.
 
-So the honest summary is: a real problem, smaller than the headline number,
-and a gap in the measurement itself. That's what most feedback looks like
-once someone takes the time to look. It's also why "the dashboard says" is
-the beginning of triage, not the end of it.
+So the problem was real, but smaller than the headline number suggested, and
+the report couldn't tell me how much smaller. Most feedback looks like that
+once someone takes the time to dig into it. A number on a dashboard tells you
+where to start looking. It doesn't tell you what you'll find.
 
 ## Collect: where feedback comes from
 
-Feedback arrives from three directions, and each lands somewhere different:
+Feedback comes from three places, and each kind tends to land somewhere
+different:
 
-- **Users:** bug reports, support emails, feature requests, the reply to a
-  newsletter. These land in an inbox or a tracker.
-- **The system:** errors, logs, alerts, audits. Trader, my Go engine for
-  testing trading strategy ideas, has a data audit command that reports gaps
-  and every rejected row in the market data. Its output is feedback as much
-  as any user's email.
-- **The team:** review findings, incidents, the agent run that went sideways,
-  the task that took three times as long as it should have.
+- **Users** send bug reports, support emails, feature requests and replies to
+  your newsletter. Those end up in an inbox or an issue tracker.
+- **The system** produces errors, logs, alerts and audit reports. Trader, my Go
+  engine for testing trading strategy ideas, has a command that audits its
+  market data and reports every gap and rejected row. That's feedback just as
+  much as an email from a user is.
+- **The team** has review findings, incidents, the agent run that went sideways
+  and the task that took three times as long as it should have. Much of that
+  never gets written down at all.
 
-The first job is getting all three into one place where someone will look.
-Feedback scattered across an inbox, a dashboard and a chat channel is
-feedback nobody acts on.
+So the first job is to get all of it into one place that someone checks
+regularly. When it's spread across an inbox, a dashboard and a chat channel,
+nobody sees the whole picture, and most of it never gets acted on.
 
-## Triage: where agents earn their keep
+## Triage: where agents really shine
 
 Triage is mostly legwork, and legwork is what agents are good at. For each
 report, an agent can:
@@ -85,22 +98,23 @@ report, an agent can:
    version that was running, the user's steps.
 2. **Try to reproduce it,** in a clean environment, with nothing but the
    report and the repository.
-3. **Look for duplicates** and earlier issues on the same thing.
+3. **Look for duplicates** and earlier reports of the same or a related problem.
 4. **Classify it:** bug, feature request, question, or "working as
-   designed, badly explained."
+   designed, but badly explained."
 5. **Draft the issue:** what happened, what was expected, how to reproduce,
    and what it might touch, with each fact marked as observed or assumed.
    (Lesson 2's tags turn out to be useful well after planning.)
 
-What stays with a person is priority. Which of these matters most this week
-depends on the customer, the plan, the cost of waiting and a dozen things
-that aren't in the logs. An agent can propose a priority and say why. It
-shouldn't set one.
+What stays with a person is priority. Which issue matters most this
+week depends on the customer, the plan, the cost of waiting and a
+dozen things that aren't in the logs. An agent can propose a priority
+and say why, but it shouldn't set one.
 
 The vendors selling AI bug triage tools mostly pitch speed: route tickets in
 minutes instead of days. Speed is nice. The bigger win for a small team is
 that every report arrives with its evidence attached, so the person setting
-priority is deciding instead of investigating.
+priority is able to decide with clear and complete information instead
+of starting an investigation.
 
 ## Back into the plan
 
@@ -113,22 +127,23 @@ A triaged report goes to one of two places:
   interview as the first release did, and it gets weighed against the "what
   waits" list, which is exactly what that list was for.
 
-Technical debt gets weighed here too. The trade-offs recorded during
-development were written down so they could be prioritized later, against
-features, with evidence. Later is now.
+This is also the time to look at technical debt. During development you wrote
+down the shortcuts you took, so that you could come back to them later. Later
+is now. Weigh them against the new features, using what production has told you
+about which ones are actually causing trouble.
 
 ## Retrospectives on the system, not just the sprint
 
 A team retrospective usually asks what went well and what didn't. With agents
-on the team, add one question for every problem that escaped to production
-or to review:
+on the team, add one question for every problem that slipped through to
+review or to production:
 
 > What change to a skill, a handoff, a test or a review would have caught
 > this sooner?
 
 The answer is usually not "a better model." It's a missing line in an
-instruction file, a check nobody wrote, a review that didn't look at the
-task, or a card with no "ask when" line.
+instruction file, a check nobody wrote, a review that didn't look at the task,
+or a card with no "ask when" line.
 
 This site has a small example. An unquoted colon in a draft article's front
 matter once broke the build, which is the sort of thing that happens exactly
@@ -172,19 +187,24 @@ helpfully make the same mistake next week with the same confidence.
 
 ## Measuring the team
 
-A few measures say whether the loop is working, and none of them is the
-number of tasks an agent closed:
+You can tell whether the loop is working from a handful of numbers. How many
+tasks the agents closed isn't one of them.
 
-- **Lead time:** how long an idea takes to reach users.
-- **Change failure rate:** how often a release causes a problem.
-- **Time to restore:** how long it takes to recover when one does.
-- **Escaped problems per release,** and how many led to a change in a skill,
-  test or review.
+- **Lead time:** how long does it take an idea to reach users?
+- **Change failure rate:** how often does a release cause a problem?
+- **Time to restore:** when that happens, how long does it take to recover?
+- **Problems that slipped through:** how many did users find before you did,
+  and how many of those led you to change an instruction, a test or a review?
 
-For agents specifically, add **cost and human interventions per task**.
-A task an agent finishes cheaply but that needs three rounds of review isn't
-cheap. The DORA research program popularized the first three; the last one is
-mine, and I reserve the right to change my mind about it.
+If agents are doing some of the work, also track **what each task costs** and
+**how often a person had to step in**. A task that was cheap for the agent to
+finish isn't cheap if it took three rounds of review to get right.
+
+Lead time, change failure rate and time to restore are adapted from the
+[DORA research program](https://dora.dev/), a long-running study of what makes
+software teams good at delivery. DORA starts the lead time clock when the code
+is committed, and I start it at the idea. The other measures are mine, and I
+reserve the right to change my mind about them.
 
 ## Why this matters
 
@@ -201,34 +221,37 @@ way the software does: one observed problem, one change, one check at a time.
 
 ### Feedback that never reaches planning
 
-Reports pile up in an inbox, and the next plan is made without them.
+Bug reports and requests pile up in an inbox that nobody opens during
+planning, so the next release gets planned as if they didn't exist.
 
-### Taking the dashboard's first number at face value
+### Trusting the first number on the dashboard
 
-The headline number is a symptom. Triage finds out how much of it is real,
-and how much is the measurement.
+A big number gets everyone's attention, and the team starts fixing things
+before anyone has checked how much of it is real. Some of it may only be the
+way it was measured.
 
-### Blaming the model instead of the process
+### Blaming the model
 
-"The agent got it wrong" is where the retrospective starts, not where it
-ends. Ask what would have caught it.
+"The agent got it wrong" may be true, but if the discussion stops there,
+nothing changes and it will happen again. Ask what would have caught the
+mistake.
 
 ### Changing several things at once
 
-Five instruction changes and a better week. Nobody knows which change
-helped, so all five stay.
+You change five instructions and the next week goes better. Nobody knows which
+one helped, so you keep all five, including any that do nothing.
 
-### Memory that keeps a wrong lesson
+### Agents that remember the wrong lesson
 
-A note an agent wrote after a bad run keeps steering later runs long after
-the code is fixed.
+After a bad run, an agent writes itself a note, and the note is wrong. You fix
+the code, but nobody fixes the note, so the agent keeps following it.
 
 ## A retrospective template for a mixed team
 
 ```text
 Retrospective (problem, date, who was there)
 
-What escaped:
+What slipped through:
 Where it was found (user, system, review, incident):
 Evidence (observed) / guesses (assumed):
 
@@ -263,8 +286,20 @@ That's the loop, all the way around:
    isn't delivered.
 7. Feedback: this page, and the start of the next trip around.
 
-Each lesson has a checklist or template. None of them is the point. The point
-is a team that knows who decides what, and gets a little better every time
-around. I'm still working on mine, and I'll keep writing about what breaks.
-If you'd like those notes, [the email list](/newsletter/) is where they go,
-and replies reach me directly.
+Every lesson came with a checklist or a template. Use them, change them, and
+throw out the ones that don't earn their keep. They were never the point.
+
+Agents have made writing code the cheap part. Somebody still has to decide
+what's worth building, notice when it's wrong, and answer for it once people
+depend on it. That was the hard part of this job long before agents came along,
+and it's still ours. A team that knows who makes those decisions, and learns
+something each time around the loop, will do well with whatever tools come
+next.
+
+You don't need all seven lessons in place to begin. Pick the last thing that
+went wrong, ask what would have caught it sooner, and change that one thing.
+Then go around again.
+
+I'm still working on my own loop, and I'll keep writing about what breaks. If
+you'd like those notes, [join the email list](/newsletter/). Replies come
+straight to me, and I'd like to hear what breaks in yours.
