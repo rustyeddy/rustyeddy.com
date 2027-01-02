@@ -26,7 +26,7 @@ summary: >-
 
 *Lesson 5 of a free course on delivering software with AI on the team.
 [Lesson 4](/software/delegate-coding-tasks-to-ai-agents/) handed a task to an
-agent. New lessons arrive by email when you [join the email list](/newsletter/).*
+agent. New articles arrive by email when you [join the email list](/newsletter/).*
 
 ## Key points
 
@@ -271,5 +271,5 @@ Reviewed head:            Decided by:            Date:
 
 [Lesson 6: Deliver](/software/deploying-ai-generated-code-to-production/) covers getting the approved change to the
 people who use it, checking that it works in their hands, and deciding who
-watches it once it's there. New lessons arrive by email when you
+watches it once it's there. New articles arrive by email when you
 [join the email list](/newsletter/).

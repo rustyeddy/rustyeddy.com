@@ -25,7 +25,7 @@ summary: >-
 
 *Lesson 6 of a free course on delivering software with AI on the team.
 [Lesson 5](/software/ai-code-review-checklist/) decided the change was ready
-to merge. New lessons arrive by email when you [join the email list](/newsletter/).*
+to merge. New articles arrive by email when you [join the email list](/newsletter/).*
 
 ## Key points
 

@@ -25,7 +25,7 @@ summary: >-
 
 *Lesson 3 of a free course on delivering software with AI on the team.
 [Lesson 2](/software/requirements-gathering-with-ai/) decided what to build
-first. New lessons arrive by email when you [join the email list](/newsletter/).*
+first. New articles arrive by email when you [join the email list](/newsletter/).*
 
 ## Key points
 
