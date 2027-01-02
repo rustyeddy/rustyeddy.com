@@ -28,9 +28,9 @@ software aren't.
 - **New articles** on running the full lifecycle (planning, review,
   testing, release, support) with AI as part of the team.
 - **A free course** on taking software from idea to production and back,
-  one lesson per step. You'll get each lesson as it's published.
-  [Lesson 1: The Software Delivery Loop](/software/delivery-loop/) is out
-  now.
+  one lesson per step. All seven lessons are out now, so you can go at your
+  own pace, starting with
+  [Lesson 1: The Software Delivery Loop](/software/delivery-loop/).
 - **Notes from real projects**, like [Trader](/projects/trader/) and
   [OttO](/projects/otto/): what I decided, why, and what I'd change.
 
