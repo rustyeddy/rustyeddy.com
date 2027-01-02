@@ -19,8 +19,8 @@ delivery. This is what changed, what was turned down, and which parts may be
 useful to a team that never runs agency.
 
 The details are from
-[agency@cb53ccc](https://github.com/rustyeddy/agency/tree/cb53ccc), dated
-December 31, 2026. The project page describes the code as of December 26, so
+[agency@d20087d](https://github.com/rustyeddy/agency/tree/d20087d), dated
+January 1, 2027. The project page describes the code as of December 26, so
 this picks up where it stops.
 
 ## Key points
@@ -30,9 +30,9 @@ this picks up where it stops.
 - **Save the decision before acting on it.** After a crash, an action that may
   already have happened is checked for evidence before it runs again.
 - **Every loop gets a limit or a person.**
-- **The pieces aren't all joined yet.** `agency develop` runs on a durable
-  engine. Workflows written as JSON run too, but an interrupted one can't be
-  resumed.
+- **One part is still missing.** `agency develop` and workflows written as JSON
+  both run on the durable engine now, and both can be resumed. Steps done by
+  separate programs are designed, not built.
 
 ## A list of agents goes a long way
 
@@ -45,7 +45,7 @@ there, behind `agency run`. (The project page calls it the general engine. The
 `engine` package described below is a different, newer one.)
 
 Its limits are in the
-[architecture document](https://github.com/rustyeddy/agency/blob/cb53ccc/docs/architecture.md):
+[architecture document](https://github.com/rustyeddy/agency/blob/d20087d/docs/architecture.md):
 no branches, no way back to an earlier agent, and no resuming an interrupted
 run. `agency develop` could already resume, but with its own Go code for its
 own steps. Another workflow with the same need would have had to write its own.
@@ -57,7 +57,7 @@ I've described agency's design before as
 The new engine is that idea in a small Go package.
 
 The decisions behind it are written up in the repository's
-[decision records](https://github.com/rustyeddy/agency/tree/cb53ccc/docs/adr).
+[decision records](https://github.com/rustyeddy/agency/tree/d20087d/docs/adr).
 ADR 0001, from December 27, says that applications embed a public Go package
 and that the command line tool is built from it. The `engine` package followed
 on December 28.
@@ -65,7 +65,7 @@ on December 28.
 At its center is a table of transitions: from a state, on an event, to a state.
 A guard can restrict a row. A callback edits a copy of the data and describes
 the actions that should follow. The engine
-[executes nothing itself](https://github.com/rustyeddy/agency/blob/cb53ccc/engine/machine.go).
+[executes nothing itself](https://github.com/rustyeddy/agency/blob/d20087d/engine/machine.go).
 
 Deciding and committing are also separate. `Decide` proposes a transition
 against a revision of the data. `Commit` installs it only if that revision is
@@ -107,7 +107,7 @@ follows an issue from plan to merge.
 
 Review is a good one to look at, because it's a part where work goes backward.
 The
-[review machine](https://github.com/rustyeddy/agency/blob/cb53ccc/workflows/sdlc/internal/review_machine.go)
+[review machine](https://github.com/rustyeddy/agency/blob/d20087d/workflows/sdlc/internal/review_machine.go)
 has three states: `awaiting_review`, `reviewing` and `reviewed`. Two of its
 rules do most of the interesting work:
 
@@ -125,7 +125,7 @@ couldn't supply them. ADR 0008, on December 31, makes the table JSON. The
 `engine/flow` package validates it and compiles it to the same engine.
 
 Here's the example from the
-[engine documentation](https://github.com/rustyeddy/agency/blob/cb53ccc/docs/event-state-engine.md).
+[engine documentation](https://github.com/rustyeddy/agency/blob/d20087d/docs/event-state-engine.md).
 It shows the format, but `agency catalog run` would refuse it today, because
 `check-links` is a worker step and workers aren't built yet.
 
@@ -181,7 +181,7 @@ is that a decision needing logic has to become a step with its own outcomes.
 **Authors and operators control different things.** Workflow authors supply the
 steps, agents and skills. The operator's own file decides which provider and
 model a role runs on, the limits, and the tools. The
-[catalog documentation](https://github.com/rustyeddy/agency/blob/cb53ccc/docs/catalog.md)
+[catalog documentation](https://github.com/rustyeddy/agency/blob/d20087d/docs/catalog.md)
 covers that split.
 
 ## The alternatives
@@ -205,7 +205,7 @@ It's easy to read a design document and come away thinking you've read about a
 product, so here's the split.
 
 **What runs.** `agency catalog run` takes a JSON workflow from start to end in
-[one process, in the terminal](https://github.com/rustyeddy/agency/tree/cb53ccc/internal/flowrun).
+[one process, in the terminal](https://github.com/rustyeddy/agency/tree/d20087d/internal/flowrun).
 
 - Its steps can be agents and approvals. A person types the outcome of an
   approval and may give a reason, which later agents see.
@@ -215,10 +215,17 @@ product, so here's the split.
   `stopped` is an end state too.
 - Every step is journaled, and `agency metrics --by step` reports tokens and
   cost by step.
+- An interrupted or failed run can be resumed. Finished steps and approvals are
+  kept, and the run goes on with the workflow, agents and skills it started
+  with, even if the files have changed since.
+
+Resuming was added on January 1. It carries out the interrupted step again, which
+is safe here because agents' tools are declared read-only and an approval does
+nothing by itself. The cost is the repeated model calls. A call that was cut off
+may also be missing from the totals.
 
 **What doesn't.**
 
-- JSON workflows aren't durable yet, so an interrupted one can't be resumed.
 - A workflow with a worker step is refused.
 - Worker processes and their network API are only designed
   (issues [159](https://github.com/rustyeddy/agency/issues/159) and
