@@ -3,7 +3,7 @@ title: "Software Delivery for Small Teams: Using AI with Guardrails"
 description: "Practical software delivery for small teams using AI: define the work, keep changes reviewable, test behavior, and release with a clear recovery plan."
 tags: [sdlc, software development]
 date: 2026-05-22
-lastmod: 2026-11-20
+lastmod: 2027-01-01
 show_articles: false
 image: "/img/small-teams.jpeg"
 image_alt: "Illustrated software delivery path for a small team using AI, with review gates, behavior tests, and a recovery plan."
@@ -22,10 +22,10 @@ who need a software delivery process their small team can actually use.
 Start with the decision that is holding up your work, or follow the reading
 path from user goals through release.
 
-**New: a free course.** It walks the whole delivery loop, one lesson per
-step, with a download for each. Start with
-[Lesson 1: The Software Delivery Loop](/software/delivery-loop/). New lessons
-arrive by [email](/newsletter/). Its companion,
+**The free course is complete.** Its seven lessons walk the whole delivery
+loop, from planning through feedback, each with a checklist or template you can
+use. Start with
+[Lesson 1: The Software Delivery Loop](/software/delivery-loop/). Its companion,
 [The AI Software Development Life Cycle](/software/ai-software-development-life-cycle/),
 lists each stage's gate and who decides it.
 
