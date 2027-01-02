@@ -500,3 +500,29 @@ time {
 .software-sidebar li {
   margin-bottom: 0.4rem;
 }
+
+
+/* ============================================================
+   16. EMAIL SIGNUP CARD (layouts/partials/email-signup-card.html)
+   Shown at the end of articles, on section pages, home and about.
+   Matches the newsletter page's form (section 15).
+   ============================================================ */
+.signup { padding: 2.25rem; background: #dbe9f7; border-radius: 12px; }
+.signup p { margin-bottom: 0; }
+.signup .signup-kicker { margin-bottom: 0.6rem; font-family: var(--re-font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #124a82; }
+.signup .signup-title { margin: 0 0 0.6rem; font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.02em; color: #0f3558; }
+.signup .signup-text { max-width: 34rem; line-height: 1.6; color: #2c3e50; }
+.signup-form { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.4rem 0 0.85rem; }
+.signup-input { flex: 1 1 14rem; min-width: 0; height: 50px; padding: 0 14px; font: inherit; font-size: 1rem; color: var(--re-text); background: #fff; border: 1px solid #6f8aa5; border-radius: 8px; }
+.signup-input::placeholder { color: var(--re-text-muted); opacity: 1; }
+.signup-btn { flex: 0 0 auto; height: 50px; padding: 0 1.75rem; font: inherit; font-weight: 600; color: #fff; background: #0f3558; border: 0; border-radius: 8px; cursor: pointer; transition: background-color 0.15s; }
+.signup-btn:hover { background: var(--re-accent); }
+.signup-input:focus-visible, .signup-btn:focus-visible { outline: 2px solid var(--re-accent); outline-offset: 2px; }
+.signup .signup-fine { font-size: 0.85rem; color: #445566; }
+.signup-fine a { color: #124a82; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 575.98px) {
+  .signup { padding: 1.75rem 1.25rem; }
+  .signup .signup-title { font-size: 1.55rem; }
+  .signup-btn { flex: 1 1 100%; }
+}
