@@ -344,5 +344,5 @@ then automate the gates you trust.
 - **Next:** [Lesson 2: Planning](/software/requirements-gathering-with-ai/) covers gathering requirements
   with AI and deciding what goes in the first release.
 
-Later lessons follow Trader, with agency alongside as it grows. New lessons
+Later lessons follow Trader, with agency alongside as it grows. New articles
 arrive by [email](/newsletter/).

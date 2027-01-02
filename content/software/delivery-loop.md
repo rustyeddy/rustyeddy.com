@@ -29,7 +29,7 @@ aliases:
 ---
 
 *Lesson 1 of a free course on delivering software with AI on the team.
-New lessons arrive by email when you [join the email list](/newsletter/).*
+New articles arrive by email when you [join the email list](/newsletter/).*
 
 ## Key points
 

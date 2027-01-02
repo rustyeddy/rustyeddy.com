@@ -22,7 +22,7 @@ summary: >-
 ---
 
 *Lesson 2 of a free course on delivering software with AI on the team.
-[Lesson 1](/software/delivery-loop/) is the map. New lessons arrive by email
+[Lesson 1](/software/delivery-loop/) is the map. New articles arrive by email
 when you [join the email list](/newsletter/).*
 
 ## Key points

@@ -25,7 +25,7 @@ summary: >-
 ---
 
 *Lesson 4 of a free course on delivering software with AI on the team.
-[Lesson 3](/software/ai-ready-codebase/) got the repository ready. New lessons
+[Lesson 3](/software/ai-ready-codebase/) got the repository ready. New articles
 arrive by email when you [join the email list](/newsletter/).*
 
 ## Key points
