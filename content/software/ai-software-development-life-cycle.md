@@ -341,7 +341,7 @@ then automate the gates you trust.
 - **Back:** [Lesson 1: The Software Delivery Loop](/software/delivery-loop/)
   covers the whole process this article comes from. Read it first if you
   haven't.
-- **Next:** Lesson 2: Planning, coming soon, covers gathering requirements
+- **Next:** [Lesson 2: Planning](/software/requirements-gathering-with-ai/) covers gathering requirements
   with AI and deciding what goes in the first release.
 
 Later lessons follow Trader, with agency alongside as it grows. New lessons
