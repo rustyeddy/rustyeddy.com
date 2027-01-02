@@ -98,37 +98,42 @@ To embrace a popular (if well-worn) term, you'll determine what the
 *minimum viable product* (MVP) is going to be, or, broken down further,
 the *minimum viable feature*.
 
-Lesson 2 covers planning.
+[Lesson 2](/software/requirements-gathering-with-ai/) covers planning.
 
 **Design: how should we solve it?** Non-functional requirements, security,
 architecture, and the decisions worth recording so the next person (or
 agent) knows why. Design ends in work someone can execute:
-[task cards an agent can finish](/software/use-cases-to-tasks/). Lesson 3
-covers recording those decisions and enforcing them.
+[task cards an agent can finish](/software/use-cases-to-tasks/).
+[Lesson 3](/software/ai-ready-codebase/) covers recording those decisions and enforcing them.
 
 **Setup: how will the team work?** Roles, decision authority, the
 repository, CI, test strategy, the definition of done, and the instructions
 every person and agent follows. You bootstrap this once and keep adjusting it. See
 [AGENTS.md and CLAUDE.md for Teams](/software/writing-agent-instructions/)
-for the agent side. Lesson 3 covers this too, as preflight prep.
+for the agent side. [Lesson 3](/software/ai-ready-codebase/) covers this
+too, as preflight prep.
 
 **Developing: how do we build and verify it?** The task loop, below.
-Lesson 4 covers development, and Lesson 5 covers review.
+[Lesson 4](/software/delegate-coding-tasks-to-ai-agents/) covers
+development, and [Lesson 5](/software/ai-code-review-checklist/) covers review.
 
 **Delivering: how does it reach customers?** Acceptance tests,
 documentation, versioning, deployment and rollback. A change isn't delivered
 until a customer can use it. See the
-[release process checklist](/software/release-process/). Lesson 6.
+[release process checklist](/software/release-process/).
+[Lesson 6](/software/deploying-ai-generated-code-to-production/) covers delivery.
 
 **Production: how do we keep it working?** Monitoring, incidents, patches.
 This is the part demos skip, and where the software spends most of its
 life. After all, successful software takes on a life well beyond the
-demo, and nobody demos a pager going off at 3 a.m. Lesson 6
-covers this along with delivery.
+demo, and nobody demos a pager going off at 3 a.m.
+[Lesson 6](/software/deploying-ai-generated-code-to-production/) covers this
+along with delivery.
 
 **Feedback: what did we learn?** Bugs, requests, usage data, retrospectives.
 Feedback is what turns the line from idea to production into a loop: it
-decides what the next round of planning works on. Lesson 7.
+decides what the next round of planning works on.
+[Lesson 7](/software/ai-bug-triage/) covers feedback.
 
 A proof of concept can skip most of this, and that's fine as long as
 everyone knows it's a proof of concept.
