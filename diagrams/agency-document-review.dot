@@ -1,0 +1,31 @@
+// Original diagram for rustyeddy.com: the document-review example workflow.
+// Blue: a person decides. Green: an automatic check. Gray: a model works.
+digraph document_review {
+  rankdir=TB;
+  // Cap intrinsic width at 624 CSS pixels for the article column.
+  size="6.5,8";
+  bgcolor="transparent";
+  pad=0.12;
+  nodesep=0.9;
+  ranksep=0.55;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=15,
+        color="#555555", fillcolor="#f4f4f4", margin="0.18,0.10"];
+  edge [fontname="Helvetica", fontsize=13, color="#555555"];
+
+  start    [shape=circle, label="", width=0.16, fixedsize=true, fillcolor="#555555"];
+  drafting [label="drafting\nan agent writes"];
+  checking [label="checking\na worker checks the links", fillcolor="#e6f4ea", color="#2f855a"];
+  approval [label="approval\na person decides", fillcolor="#e3eefb", color="#2b6cb0"];
+  done     [label="done", peripheries=2];
+  stopped  [label="stopped", peripheries=2];
+
+  start -> drafting;
+  drafting -> checking [label=" ready", weight=5];
+  checking -> approval [label=" passed", weight=5];
+  approval -> done     [label=" granted", weight=5];
+  checking -> drafting [label=" failed"];
+  approval -> drafting [label=" changes"];
+  drafting -> stopped  [label=" blocked"];
+  // Taken by the table, not reported by the agent.
+  drafting -> stopped  [label=" 4th entry\n (limit is 3)", style=dashed];
+}
