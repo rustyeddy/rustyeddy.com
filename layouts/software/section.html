@@ -8,6 +8,7 @@
 	    {{ partial "responsive-image.html" (dict "src" . "alt" $imageAlt "class" "img-fluid mb-4" "sizes" "(min-width: 1200px) 760px, (min-width: 992px) 640px, 100vw" "eager" true) }}
 	    {{ end }}
 	    {{ .Content }}
+	    <div class="my-5">{{ partial "email-signup-card.html" . }}</div>
 	</div>
 
 	<aside class="col-lg-4 pl-4 pr-4 mb-5">

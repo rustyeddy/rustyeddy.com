@@ -39,6 +39,15 @@
 	{{ end }}
     </div>
 
+    {{- /* This layout also renders each project's own page; the card is for /projects/ only. */ -}}
+    {{ if eq . .FirstSection }}
+    <div class="row my-5">
+	<div class="col"></div>
+	<div class="col-lg-8">{{ partial "email-signup-card.html" . }}</div>
+	<div class="col"></div>
+    </div>
+    {{ end }}
+
 </div>
 
 {{ end }}
