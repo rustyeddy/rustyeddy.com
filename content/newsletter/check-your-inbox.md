@@ -21,9 +21,9 @@ you're on the list. Nothing else will arrive until you do.
 - Make sure you're looking in the inbox for the address you signed up with.
 - Typo in the address? [Sign up again](/newsletter/) with the right one.
 
-Once you confirm, you'll get each new article and each lesson of the
-free course by email as it's published. No hype, no spam, and every
-email has an unsubscribe link.
+Once you confirm, you'll get each new article by email as it's published.
+No hype, no spam, and every email has an unsubscribe link.
 
-While you wait, here's a good place to start:
+While you wait, the free course is a good place to start. All seven lessons
+are out now, beginning with
 [Lesson 1: The Software Delivery Loop](/software/delivery-loop/).
